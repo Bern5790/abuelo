@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Web · El Abuelo de las Gangas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{
+  --bg:#f5ead8;--surface:#fdf7ec;--carbon:#201e1d;--ink:#201e1d;--ink-soft:#645c50;
+  --verde:#56633f;--verde-claro:#7a8a5e;--precinto:#c67139;
+  --linea:rgba(28,30,28,.16);
+  --f-display:"Syne",sans-serif;--f-body:"Inter Tight",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",monospace;
+  --ease:cubic-bezier(.16,1,.30,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.55}
+.wrap{width:min(1280px,100% - 2.5rem);margin-inline:auto}
+h1{font-family:var(--f-display);font-size:clamp(1.9rem,1.4rem+2vw,3rem);letter-spacing:-.03em;
+  line-height:1;margin:0 0 .6rem}
+h2{font-family:var(--f-display);font-size:1.4rem;letter-spacing:-.02em;margin:0 0 .3rem}
+p{margin:0;max-width:70ch}
+.mono{font-family:var(--f-mono)}
+header{border-bottom:1px solid var(--linea);padding-block:1.6rem 1.4rem;margin-bottom:2rem;
+  background:var(--surface)}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 .6rem}
+.sub{color:var(--ink-soft);font-size:.95rem}
+
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;
+  margin-bottom:2rem}
+.p{background:var(--surface);border:1px solid var(--linea);border-radius:12px;padding:1.1rem}
+.p b{font-family:var(--f-mono);font-size:.72rem;color:var(--precinto);display:block;
+  letter-spacing:.1em;margin-bottom:.4rem}
+.p span{font-size:.88rem;color:var(--ink-soft)}
+
+/* zona de carga */
+.soltar{border:2px dashed var(--linea);border-radius:14px;background:var(--surface);
+  padding:3rem 1.5rem;text-align:center;cursor:pointer;transition:all .2s var(--ease)}
+.soltar:hover,.soltar.activa{border-color:var(--verde);background:#fff}
+.soltar h2{margin-bottom:.4rem}
+.soltar p{margin-inline:auto;color:var(--ink-soft);font-size:.9rem}
+input[type=file]{display:none}
+
+/* barra de acciones */
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  padding:1rem 0;position:sticky;top:0;background:var(--bg);z-index:10;
+  border-bottom:1px solid var(--linea);margin-bottom:1rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:999px;
+  border:1px solid transparent;background:var(--verde);color:#fff;font:inherit;font-weight:600;
+  font-size:.88rem;cursor:pointer;text-decoration:none;transition:background .2s var(--ease)}
+.btn:hover{background:var(--carbon)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn--g{background:transparent;color:var(--ink);border-color:var(--linea)}
+.btn--g:hover{background:rgba(28,30,28,.06);color:var(--ink)}
+.resumen{margin-left:auto;font-family:var(--f-mono);font-size:.78rem;color:var(--ink-soft)}
+
+/* tabla */
+.tabla{width:100%;border-collapse:collapse;background:var(--surface);
+  border:1px solid var(--linea);border-radius:12px;overflow:hidden;font-size:.86rem}
+.tabla th{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--linea);
+  background:var(--bg);white-space:nowrap}
+.tabla td{padding:.5rem .6rem;border-bottom:1px solid var(--linea);vertical-align:middle}
+.tabla tr:last-child td{border-bottom:0}
+.tabla tr.fuera{opacity:.42}
+.tabla img{width:52px;height:40px;object-fit:cover;border-radius:5px;display:block;
+  background:#ddd}
+.tabla input[type=text],.tabla input[type=number],.tabla select{
+  font:inherit;font-size:.84rem;padding:.4rem .5rem;border:1px solid var(--linea);
+  border-radius:6px;background:#fff;color:inherit;width:100%;min-width:0}
+.tabla input[type=number]{width:5.5rem;font-variant-numeric:tabular-nums}
+.tabla .ref{font-family:var(--f-mono);font-size:.75rem;white-space:nowrap}
+.estado{font-family:var(--f-mono);font-size:.66rem;padding:.2rem .45rem;border-radius:5px;
+  background:rgba(28,30,28,.08);white-space:nowrap}
+.estado.ok{background:var(--verde);color:#fff}
+.dto{font-family:var(--f-mono);font-size:.72rem;color:var(--precinto);font-weight:600;
+  white-space:nowrap}
+.envoltorio{overflow-x:auto;border-radius:12px;margin-bottom:2rem}
+
+.aviso{font-size:.82rem;color:var(--ink-soft);margin:1rem 0 2rem}
+.aviso strong{color:var(--ink)}
+.oculto{display:none}
+.log{font-family:var(--f-mono);font-size:.78rem;color:var(--verde);margin-left:.6rem}
+footer{border-top:1px solid var(--linea);padding-block:2rem;margin-top:3rem;
+  font-size:.8rem;color:var(--ink-soft)}
+
+/* publicación directa */
+.campos{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:1rem}
+.campos label{display:flex;flex-direction:column;gap:.35rem;font-family:var(--f-mono);
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.campos input{font:inherit;font-family:var(--f-body);font-size:.88rem;text-transform:none;
+  letter-spacing:0;padding:.6rem .7rem;border:1px solid var(--linea);border-radius:7px;
+  background:#fff;color:var(--ink)}
+.campos small{font-family:var(--f-body);font-size:.75rem;letter-spacing:0;text-transform:none;
+  color:var(--ink-soft)}
+.registro{font-family:var(--f-mono);font-size:.78rem;line-height:1.7;margin-top:1rem;
+  max-height:230px;overflow:auto}
+.registro div{padding:.15rem 0;border-bottom:1px dashed var(--linea)}
+.registro .ok{color:var(--verde)}
+.registro .mal{color:#b3261e}
+.pasos-token{font-size:.85rem;color:var(--ink-soft);padding-left:1.2rem;line-height:1.7}
+.pasos-token b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">El Abuelo de las Gangas · Herramienta interna</p>
+    <h1>Panel Web</h1>
+    <p class="sub">Convierte la exportación de Panel de Ventas en el catálogo de la web. No sube nada a ningún sitio: todo ocurre en tu navegador.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="pasos">
+    <div class="p"><b>PASO 1</b><span>En Panel de Ventas, exporta el JSON como siempre.</span></div>
+    <div class="p"><b>PASO 2</b><span>Suéltalo aquí abajo. Salen tus productos disponibles.</span></div>
+    <div class="p"><b>PASO 3</b><span>Pon categoría y grado a cada uno. Lo demás viene puesto.</span></div>
+    <div class="p"><b>PASO 4</b><span>Descarga <span class="mono">productos.json</span> y <span class="mono">fotos.zip</span> y súbelos a GitHub.</span></div>
+  </div>
+
+  <label class="soltar" id="soltar">
+    <h2>Suelta aquí el archivo del panel</h2>
+    <p>O haz clic para buscarlo. Es el <span class="mono">.json</span> que exporta Panel de Ventas.</p>
+    <input type="file" id="archivo" accept=".json,application/json">
+  </label>
+
+  <div id="zona" class="oculto">
+    <div class="acciones">
+      <button class="btn" id="btn-json">Descargar productos.json</button>
+      <button class="btn btn--g" id="btn-fotos">Descargar fotos.zip</button>
+      <button class="btn btn--g" id="btn-todos">Ver también los no disponibles</button>
+      <button class="btn btn--g" id="btn-otro">Cargar otro archivo</button>
+      <span class="log" id="log"></span>
+      <span class="resumen" id="resumen"></span>
+    </div>
+
+    <details id="publicar-caja" style="background:var(--surface);border:1px solid var(--linea);border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:2rem">
+      <summary style="cursor:pointer;font-family:var(--f-display);font-size:1.15rem;letter-spacing:-.02em">
+        Publicar directamente en la web
+      </summary>
+
+      <p class="aviso" style="margin-top:.8rem">
+        Configúralo una vez y a partir de ahí publicas con un botón: sube el catálogo y las fotos a GitHub,
+        y Vercel actualiza la web sola en menos de un minuto. No hay que descargar ni arrastrar nada.
+      </p>
+
+      <div class="campos">
+        <label>Repositorio
+          <input type="text" id="gh-repo" placeholder="tuusuario/abuelo" autocomplete="off">
+          <small>Tal y como aparece en la dirección de GitHub, con la barra en medio.</small>
+        </label>
+        <label>Rama
+          <input type="text" id="gh-rama" value="main" autocomplete="off">
+          <small>Casi siempre es <span class="mono">main</span>.</small>
+        </label>
+        <label>Token de acceso
+          <input type="password" id="gh-token" placeholder="github_pat_..." autocomplete="off">
+          <small>Se guarda solo en este ordenador. Cómo crearlo, más abajo.</small>
+        </label>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem">
+        <button class="btn" id="btn-publicar">Publicar en la web</button>
+        <button class="btn btn--g" id="btn-guardar-cfg">Guardar configuración</button>
+        <label style="display:flex;align-items:center;gap:.4rem;font-size:.84rem;color:var(--ink-soft)">
+          <input type="checkbox" id="gh-forzar"> Volver a subir todas las fotos
+        </label>
+      </div>
+
+      <div id="gh-log" class="registro"></div>
+
+      <details style="margin-top:1.2rem;border:0">
+        <summary style="font-size:.9rem;color:var(--ink-soft);padding-block:.6rem">Cómo se crea el token (una sola vez)</summary>
+        <ol class="pasos-token">
+          <li>Entra en <span class="mono">github.com</span> → tu foto arriba a la derecha → <b>Settings</b>.</li>
+          <li>Abajo del todo del menú izquierdo: <b>Developer settings</b>.</li>
+          <li><b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+          <li>Nombre: <span class="mono">panel-web</span>. Caducidad: la que quieras (si pones 90 días, tendrás que renovarlo entonces).</li>
+          <li>En <b>Repository access</b>: <b>Only select repositories</b> → elige el repositorio de la web.</li>
+          <li>En <b>Permissions → Repository permissions</b>, busca <b>Contents</b> y ponlo en <b>Read and write</b>. No hace falta nada más.</li>
+          <li><b>Generate token</b> y copia el código que sale. Solo se ve una vez.</li>
+          <li>Pégalo aquí arriba y pulsa <b>Guardar configuración</b>.</li>
+        </ol>
+        <p class="aviso">
+          Ese token solo puede tocar ese repositorio y nada más de tu cuenta. Queda guardado en este navegador:
+          si usas un ordenador compartido, mejor no lo guardes y pégalo cada vez.
+        </p>
+      </details>
+    </details>
+
+    <div class="envoltorio">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Web</th><th>Foto</th><th>Ref.</th><th>Título en la web</th>
+            <th>Descripción corta</th><th>Categoría</th><th>Estado</th>
+            <th>P. tienda</th><th>P. Recurado</th><th>Dto.</th><th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo"></tbody>
+      </table>
+    </div>
+
+    <p class="aviso">
+      <strong>Qué hace con tus datos.</strong> Publica solo lo que tengas marcado en la columna Web (por defecto, los <span class="mono">disponible</span>).
+      El precio tachado sale de <span class="mono">precioInicial</span> y el precio de venta de <span class="mono">precioWeb</span>: cámbialos aquí si no cuadran.
+      Las fotos se reducen a 900 px de ancho y se guardan como <span class="mono">fotos/REFERENCIA.jpg</span>.
+      Tus ediciones de categoría y grado se recuerdan por referencia, así que la próxima vez que importes no las repites.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">Panel Web · funciona sin conexión una vez cargada la página</div>
+</footer>
+
+<script>
+/* ----- CATEGORÍAS: se escriben tal cual saldrán en los filtros de la web.
+   Si añades una nueva, aparecerá sola como filtro. ----- */
+const CATS = { "Muebles":"Muebles", "Jardín":"Jardín", "Juguetes":"Juguetes" };
+
+/* Adivina la categoría por las palabras de la descripción. Solo es una sugerencia. */
+const PISTAS = {
+  "Muebles":["silla","mesa","sofa","sofá","sillon","sillón","taburete","banco","escritorio","estanteria","estantería","armario","cajonera","comoda","cómoda","cama","mueble","zapatero","recibidor","oficina","auxiliar","carrito","nido"],
+  "Jardín":["jardin","jardín","terraza","sombrilla","tumbona","pergola","pérgola","toldo","barbacoa","caseta","cobertizo","piscina","cesped","césped","porche","exterior","huerto","maceta","riego","hamaca","parasol"],
+  "Juguetes":["juguete","cocinita","niño","nino","infantil","bebe","bebé","columpio","tobogan","tobogán","casita","coche electrico","coche eléctrico","patinete","triciclo","bici infantil","peluche","puzzle"]
+};
+
+const GRADOS = ["A","B","C"];
+const ESTADOS_PUBLICABLES = ["disponible"];
+const MEMORIA = "abuelo-panel-web";
+
+let filas = [];        // datos de trabajo
+let verTodos = false;
+
+const $ = s => document.querySelector(s);
+const eur = n => Number(n||0).toLocaleString('es-ES',{maximumFractionDigits:0});
+
+/* ---------- memoria de ediciones ---------- */
+function leerMemoria(){ try{ return JSON.parse(localStorage.getItem(MEMORIA)||"{}"); }catch{ return {}; } }
+function guardarMemoria(){
+  const m = {};
+  filas.forEach(f => m[f.ref] = { cat:f.cat, grado:f.grado, titulo:f.titulo, desc:f.desc, pTienda:f.pTienda, publicar:f.publicar });
+  try{ localStorage.setItem(MEMORIA, JSON.stringify(m)); }catch{}
+}
+
+function adivinarCat(texto){
+  const t = (texto||"").toLowerCase();
+  for (const [cat, palabras] of Object.entries(PISTAS))
+    if (palabras.some(p => t.includes(p))) return cat;
+  return "Muebles";
+}
+
+/* ---------- carga del archivo ---------- */
+const soltar = $('#soltar'), input = $('#archivo');
+['dragenter','dragover'].forEach(ev => soltar.addEventListener(ev, e => {
+  e.preventDefault(); soltar.classList.add('activa'); }));
+['dragleave','drop'].forEach(ev => soltar.addEventListener(ev, e => {
+  e.preventDefault(); soltar.classList.remove('activa'); }));
+soltar.addEventListener('drop', e => { if (e.dataTransfer.files[0]) leerArchivo(e.dataTransfer.files[0]); });
+input.addEventListener('change', e => { if (e.target.files[0]) leerArchivo(e.target.files[0]); });
+$('#btn-otro').addEventListener('click', () => { $('#zona').classList.add('oculto'); soltar.classList.remove('oculto'); input.value=''; });
+
+function leerArchivo(file){
+  const lector = new FileReader();
+  lector.onload = () => {
+    let datos;
+    try { datos = JSON.parse(lector.result); }
+    catch { return alert("Ese archivo no es un JSON válido."); }
+    const items = Array.isArray(datos) ? datos : datos.items;
+    if (!Array.isArray(items)) return alert("No encuentro la lista de productos. ¿Es el archivo que exporta Panel de Ventas?");
+    prepararFilas(items);
+  };
+  lector.readAsText(file);
+}
+
+function prepararFilas(items){
+  const mem = leerMemoria();
+  filas = items.filter(i => i.referencia).map(i => {
+    const guardado = mem[i.referencia] || {};
+    return {
+      ref: i.referencia,
+      estado: i.estado || "sin estado",
+      publicar: guardado.publicar !== undefined ? guardado.publicar : ESTADOS_PUBLICABLES.includes(i.estado),
+      titulo: guardado.titulo || (i.descripcion || "").replace(/\s*\(PRUEBA\)\s*/i,"").trim(),
+      desc: guardado.desc || (i.descripcion || "").replace(/\s*\(PRUEBA\)\s*/i," ").trim(),
+      cat: guardado.cat || adivinarCat(i.descripcion),
+      grado: guardado.grado || "B",
+      pTienda: guardado.pTienda ?? (Number(i.precioInicial) || 0),
+      precio: Number(i.precioWeb) || 0,
+      peso: Number(i.peso) || 0,
+      medidas: i.medidas || "",
+      palet: i.palet || "",
+      foto: i.foto || ""
+    };
+  });
+  pintar();
+  soltar.classList.add('oculto');
+  $('#zona').classList.remove('oculto');
+}
+
+/* ---------- tabla ---------- */
+function pintar(){
+  const cuerpo = $('#cuerpo');
+  const lista = verTodos ? filas : filas.filter(f => f.publicar || ESTADOS_PUBLICABLES.includes(f.estado));
+  cuerpo.innerHTML = lista.map(f => {
+    const i = filas.indexOf(f);
+    const dto = f.pTienda > 0 ? Math.round((1 - f.precio / f.pTienda) * 100) : 0;
+    return `<tr class="${f.publicar ? '' : 'fuera'}" data-i="${i}">
+      <td><input type="checkbox" data-campo="publicar" ${f.publicar ? 'checked' : ''}></td>
+      <td>${f.foto ? `<img src="${f.foto}" alt="">` : `<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`}</td>
+      <td class="ref">${f.ref}${f.palet ? `<br><span style="color:var(--ink-soft)">${f.palet}</span>` : ''}</td>
+      <td style="min-width:190px"><input type="text" data-campo="titulo" value="${esc(f.titulo)}"></td>
+      <td style="min-width:230px"><input type="text" data-campo="desc" value="${esc(f.desc)}"></td>
+      <td><select data-campo="cat">${Object.entries(CATS).map(([k,v]) =>
+            `<option value="${k}" ${f.cat===k?'selected':''}>${v}</option>`).join('')}</select></td>
+      <td><select data-campo="grado" style="min-width:4rem">${GRADOS.map(g =>
+            `<option value="${g}" ${f.grado===g?'selected':''}>${g}</option>`).join('')}</select></td>
+      <td><input type="number" data-campo="pTienda" value="${f.pTienda}" min="0" step="1"></td>
+      <td><input type="number" data-campo="precio" value="${f.precio}" min="0" step="1"></td>
+      <td class="dto">${dto > 0 ? '−' + dto + '%' : '—'}</td>
+      <td><span class="estado ${ESTADOS_PUBLICABLES.includes(f.estado)?'ok':''}">${f.estado}</span></td>
+    </tr>`;
+  }).join('');
+  const n = filas.filter(f => f.publicar).length;
+  $('#resumen').textContent = `${n} de ${filas.length} irán a la web`;
+}
+
+const esc = s => String(s).replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+$('#cuerpo').addEventListener('input', e => {
+  const campo = e.target.dataset.campo; if (!campo) return;
+  const i = +e.target.closest('tr').dataset.i;
+  filas[i][campo] = e.target.type === 'checkbox' ? e.target.checked
+                  : e.target.type === 'number' ? Number(e.target.value) : e.target.value;
+  guardarMemoria();
+  if (['publicar','pTienda','precio'].includes(campo)) pintar();
+});
+
+$('#btn-todos').addEventListener('click', e => {
+  verTodos = !verTodos;
+  e.target.textContent = verTodos ? 'Ver solo los publicables' : 'Ver también los no disponibles';
+  pintar();
+});
+
+/* ---------- reducir foto ---------- */
+function reducir(dataUrl, ancho = 900, calidad = .72){
+  return new Promise(res => {
+    if (!dataUrl) return res(null);
+    const img = new Image();
+    img.onload = () => {
+      const escala = Math.min(1, ancho / img.width);
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * escala);
+      c.height = Math.round(img.height * escala);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => res(b), 'image/jpeg', calidad);
+    };
+    img.onerror = () => res(null);
+    img.src = dataUrl;
+  });
+}
+
+/* ---------- descargas ---------- */
+function bajar(blob, nombre){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nombre;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+$('#btn-json').addEventListener('click', () => {
+  const salida = filas.filter(f => f.publicar).map(f => ({
+    ref: f.ref,
+    nombre: f.titulo,
+    cat: f.cat,
+    estado: f.grado,
+    tienda: f.pTienda,
+    precio: f.precio,
+    detalle: f.desc,
+    peso: f.peso,
+    medidas: f.medidas,
+    img: f.foto ? `fotos/${f.ref}.jpg` : ""
+  }));
+  if (!salida.length) return alert("No hay ningún producto marcado para la web.");
+  bajar(new Blob([JSON.stringify(salida, null, 2)], {type:'application/json'}), 'productos.json');
+  $('#log').textContent = `productos.json · ${salida.length} artículos`;
+});
+
+$('#btn-fotos').addEventListener('click', async () => {
+  const conFoto = filas.filter(f => f.publicar && f.foto);
+  if (!conFoto.length) return alert("Ninguno de los productos marcados tiene foto.");
+  const btn = $('#btn-fotos'); btn.disabled = true; btn.textContent = 'Preparando…';
+  const zip = new JSZip(); const carpeta = zip.folder('fotos');
+  let hechas = 0;
+  for (const f of conFoto){
+    const blob = await reducir(f.foto);
+    if (blob) carpeta.file(`${f.ref}.jpg`, blob);
+    hechas++; btn.textContent = `Preparando… ${hechas}/${conFoto.length}`;
+  }
+  const zipBlob = await zip.generateAsync({type:'blob'});
+  bajar(zipBlob, 'fotos.zip');
+  btn.disabled = false; btn.textContent = 'Descargar fotos.zip';
+  $('#log').textContent = `fotos.zip · ${hechas} imágenes`;
+});
+
+/* ============================================================
+   PUBLICACIÓN DIRECTA EN GITHUB
+   Sube productos.json y las fotos nuevas en un solo commit.
+   Vercel republica la web sola.
+   ============================================================ */
+const CFG = "abuelo-github";
+
+function leerCfg(){ try{ return JSON.parse(localStorage.getItem(CFG)||"{}"); }catch{ return {}; } }
+function pintarCfg(){
+  const c = leerCfg();
+  if (c.repo)  $('#gh-repo').value  = c.repo;
+  if (c.rama)  $('#gh-rama').value  = c.rama;
+  if (c.token) $('#gh-token').value = c.token;
+}
+$('#btn-guardar-cfg').addEventListener('click', () => {
+  const c = { repo: $('#gh-repo').value.trim(), rama: ($('#gh-rama').value.trim()||'main'),
+              token: $('#gh-token').value.trim() };
+  try{ localStorage.setItem(CFG, JSON.stringify(c)); anota('Configuración guardada en este ordenador.','ok'); }
+  catch{ anota('No se ha podido guardar la configuración.','mal'); }
+});
+pintarCfg();
+
+function anota(texto, clase){
+  const l = $('#gh-log');
+  const d = document.createElement('div');
+  if (clase) d.className = clase;
+  d.textContent = texto;
+  l.appendChild(d); l.scrollTop = l.scrollHeight;
+}
+
+async function gh(ruta, opciones = {}){
+  const c = leerCfg();
+  const r = await fetch(`https://api.github.com/repos/${c.repo}${ruta}`, {
+    ...opciones,
+    headers: {
+      "Authorization": "Bearer " + c.token,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(opciones.body ? {"Content-Type":"application/json"} : {})
+    }
+  });
+  if (!r.ok){
+    let detalle = "";
+    try{ detalle = (await r.json()).message || ""; }catch{}
+    throw new Error(`${r.status} ${detalle}`);
+  }
+  return r.json();
+}
+
+const aBase64 = blob => new Promise((res, rej) => {
+  const l = new FileReader();
+  l.onload = () => res(String(l.result).split(',')[1]);
+  l.onerror = rej;
+  l.readAsDataURL(blob);
+});
+
+$('#btn-publicar').addEventListener('click', async () => {
+  const btn = $('#btn-publicar');
+  const c = leerCfg();
+  const repo = $('#gh-repo').value.trim(), token = $('#gh-token').value.trim();
+  if (!repo || !token) return alert("Falta el repositorio o el token. Rellénalos y pulsa Guardar configuración.");
+  if (!/^[^/]+\/[^/]+$/.test(repo)) return alert("El repositorio se escribe así: tuusuario/nombre-del-repo");
+  localStorage.setItem(CFG, JSON.stringify({repo, rama: ($('#gh-rama').value.trim()||'main'), token}));
+
+  const publicables = filas.filter(f => f.publicar);
+  if (!publicables.length) return alert("No hay ningún producto marcado para la web.");
+
+  const rama = $('#gh-rama').value.trim() || 'main';
+  btn.disabled = true; $('#gh-log').innerHTML = '';
+  try{
+    anota(`Conectando con ${repo}…`);
+    const ref = await gh(`/git/ref/heads/${rama}`);
+    const commitBase = await gh(`/git/commits/${ref.object.sha}`);
+    anota('Conectado. Preparando archivos…','ok');
+
+    // qué fotos hay ya publicadas
+    let yaEstan = new Set();
+    if (!$('#gh-forzar').checked){
+      try{
+        const arbol = await gh(`/git/trees/${commitBase.tree.sha}?recursive=1`);
+        arbol.tree.forEach(n => { if (n.path.startsWith('fotos/')) yaEstan.add(n.path); });
+      }catch{ anota('No he podido leer las fotos ya publicadas; las subiré todas.'); }
+    }
+
+    const arbolNuevo = [];
+
+    // 1) catálogo
+    const catalogo = publicables.map(f => ({
+      ref: f.ref, nombre: f.titulo, cat: f.cat, estado: f.grado,
+      tienda: f.pTienda, precio: f.precio, detalle: f.desc,
+      peso: f.peso, medidas: f.medidas,
+      img: f.foto ? `fotos/${f.ref}.jpg` : ""
+    }));
+    const blobJson = await gh('/git/blobs', {method:'POST', body: JSON.stringify({
+      content: btoa(unescape(encodeURIComponent(JSON.stringify(catalogo, null, 2)))),
+      encoding: 'base64'
+    })});
+    arbolNuevo.push({path:'productos.json', mode:'100644', type:'blob', sha: blobJson.sha});
+    anota(`Catálogo preparado: ${catalogo.length} artículos.`,'ok');
+
+    // 2) fotos que faltan
+    const conFoto = publicables.filter(f => f.foto && !yaEstan.has(`fotos/${f.ref}.jpg`));
+    if (!conFoto.length) anota('Ninguna foto nueva que subir.');
+    let n = 0;
+    for (const f of conFoto){
+      const blob = await reducir(f.foto);
+      if (!blob) continue;
+      const subida = await gh('/git/blobs', {method:'POST', body: JSON.stringify({
+        content: await aBase64(blob), encoding:'base64'
+      })});
+      arbolNuevo.push({path:`fotos/${f.ref}.jpg`, mode:'100644', type:'blob', sha: subida.sha});
+      n++; btn.textContent = `Subiendo fotos… ${n}/${conFoto.length}`;
+    }
+    if (n) anota(`${n} fotos nuevas subidas.`,'ok');
+
+    // 3) un solo commit con todo
+    btn.textContent = 'Publicando…';
+    const arbol = await gh('/git/trees', {method:'POST', body: JSON.stringify({
+      base_tree: commitBase.tree.sha, tree: arbolNuevo
+    })});
+    const fecha = new Date().toLocaleDateString('es-ES');
+    const commit = await gh('/git/commits', {method:'POST', body: JSON.stringify({
+      message: `Catálogo del ${fecha}: ${catalogo.length} artículos`,
+      tree: arbol.sha, parents: [ref.object.sha]
+    })});
+    await gh(`/git/refs/heads/${rama}`, {method:'PATCH', body: JSON.stringify({sha: commit.sha})});
+
+    anota('Publicado. La web se actualiza sola en menos de un minuto.','ok');
+    $('#log').textContent = `publicado · ${catalogo.length} artículos`;
+  }catch(e){
+    const m = String(e.message||e);
+    anota('Error: ' + m, 'mal');
+    if (m.startsWith('401')) anota('El token no vale o ha caducado. Crea uno nuevo.','mal');
+    if (m.startsWith('403')) anota('Al token le falta el permiso Contents: Read and write sobre ese repositorio.','mal');
+    if (m.startsWith('404')) anota('No encuentro el repositorio o la rama. Revisa que sea tuusuario/repo y que la rama exista.','mal');
+    if (m.startsWith('409')) anota('El repositorio está vacío: sube los archivos de la web una primera vez a mano.','mal');
+  }finally{
+    btn.disabled = false; btn.textContent = 'Publicar en la web';
+  }
+});
+
+</script>
+</body>
+</html>
