@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b6ef5">
+<title>Mi stock</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mi%20stock%22%2C%22short_name%22%3A%22Mi%20stock%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f6f3ec%22%2C%22theme_color%22%3A%22%233b6ef5%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252242%2522%2520fill%253D%2522%25233b6ef5%2522%252F%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522132%2522%2520font-size%253D%2522110%2522%2520text-anchor%253D%2522middle%2522%2520fill%253D%2522white%2522%2520font-family%253D%2522sans-serif%2522%253E%25E2%2597%25A7%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;}
+  body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f6f3ec;color:#2a2722;}
+  input:focus,textarea:focus,button:focus-visible{outline:2px solid #3b6ef5;outline-offset:1px;}
+  ::placeholder{color:#b3ac9e;}
+  button{font-family:inherit;}
+  .app{max-width:520px;margin:0 auto;min-height:100vh;background:#f6f3ec;padding-bottom:110px;position:relative;}
+  header{padding:max(22px,env(safe-area-inset-top)) 20px 14px;display:flex;align-items:center;gap:12px;}
+  .mark{font-size:30px;color:#3b6ef5;line-height:1;}
+  h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.5px;}
+  .sub{margin:0;font-size:13px;color:#8a8478;font-weight:500;}
+  .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px 16px;}
+  .stat{background:#fff;border-radius:16px;padding:12px 12px 14px;border:1px solid #ece7dc;}
+  .tareas-sec{margin:0 20px 16px;}
+  .tareas-head{width:100%;display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:14px 16px;font-size:16px;font-weight:700;color:#2a2722;}
+  .tareas-titulo{display:flex;align-items:center;gap:8px;}
+  .tareas-contador{background:#3b6ef5;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;min-width:20px;text-align:center;}
+  .tareas-contador:empty{display:none;}
+  .tareas-flecha{transition:transform .2s;color:#9a9486;}
+  .tareas-flecha.abierta{transform:rotate(90deg);}
+  .tareas-body{margin-top:10px;}
+  .tarea-nueva{background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:12px;margin-bottom:10px;}
+  #tarea-input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #ddd6c8;font-size:16px;font-family:inherit;color:#2a2722;}
+  .tarea-cats{display:flex;gap:6px;margin:10px 0;}
+  .tcat{flex:1;padding:8px 4px;border-radius:9px;border:1.5px solid #e2dccf;background:#faf8f2;font-size:12.5px;font-weight:600;color:#6e685c;}
+  .tarea-add{width:100%;padding:12px;border-radius:10px;border:none;background:#3b6ef5;color:#fff;font-size:15px;font-weight:700;}
+  .tareas-lista{display:flex;flex-direction:column;gap:8px;}
+  .tarea{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #ece7dc;border-left-width:5px;border-radius:12px;padding:12px;}
+  .tarea-check{width:24px;height:24px;border-radius:7px;border:2px solid #c4bdae;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;margin-top:1px;}
+  .tarea.done .tarea-check{background:#15803d;border-color:#15803d;}
+  .tarea-texto{flex:1;font-size:15px;font-weight:500;line-height:1.35;word-break:break-word;}
+  .tarea.done .tarea-texto{text-decoration:line-through;color:#a59e90;}
+  .tarea-cat-lbl{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding:2px 7px;border-radius:999px;margin-bottom:5px;}
+  .tarea-del{background:none;border:none;color:#c4bdae;font-size:15px;flex-shrink:0;padding:2px;}
+  .tareas-vacio{text-align:center;color:#9a9486;font-size:14px;padding:18px;}
+  .stat.hi{background:#f0fbf3;border-color:#cdeed8;}
+  .stat .lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:#8a8478;}
+  .stat .val{font-size:20px;font-weight:800;margin-top:4px;letter-spacing:-.5px;}
+  .stat.hi .val{color:#15803d;}
+  .filtros{display:flex;gap:8px;padding:0 20px 14px;overflow-x:auto;scrollbar-width:none;}
+  .filtros::-webkit-scrollbar{display:none;}
+  .buscador{padding:0 20px 14px;}
+  .search-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #ddd6c8;border-radius:14px;padding:0 12px;}
+  .search-ico{font-size:15px;opacity:.6;}
+  #buscar{flex:1;border:none;outline:none;background:none;padding:13px 0;font-size:16px;font-family:inherit;color:#2a2722;}
+  .search-clear{background:#ece7dc;border:none;border-radius:50%;width:24px;height:24px;font-size:12px;color:#6e685c;flex-shrink:0;}
+  .fechas-toggle{margin-top:10px;width:100%;padding:11px;border-radius:12px;border:1px solid #ddd6c8;background:#fff;font-size:14px;font-weight:600;color:#6e685c;}
+  .fechas-toggle.on{background:#2a2722;color:#fff;border-color:#2a2722;}
+  .fechas-panel{margin-top:10px;background:#fff;border:1px solid #ece7dc;border-radius:14px;padding:14px;}
+  .fechas-tipo{display:flex;gap:6px;margin-bottom:12px;}
+  .ftab{flex:1;padding:9px;border-radius:10px;border:1px solid #e2dccf;background:#faf8f2;font-size:13px;font-weight:600;color:#6e685c;}
+  .ftab.on{background:#3b6ef5;color:#fff;border-color:#3b6ef5;}
+  .fechas-reset{margin-top:6px;width:100%;padding:10px;border-radius:10px;border:none;background:#f3efe6;font-size:13px;font-weight:600;color:#8a7a6c;}
+  .palet-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .pchip{padding:7px 12px;border-radius:999px;border:1px solid #ddd6c8;background:#fff;font-size:13px;font-weight:600;color:#8a7a3c;}
+  .pchip.on{background:#8a7a3c;color:#fff;border-color:#8a7a3c;}
+  .chip{flex-shrink:0;padding:8px 16px;border-radius:999px;border:1px solid #ddd6c8;background:#fff;font-size:14px;font-weight:600;color:#6e685c;}
+  .chip.on{background:#2a2722;color:#fff;border-color:#2a2722;}
+  .lista{padding:0 20px;display:flex;flex-direction:column;gap:12px;}
+  .card{background:#fff;border-radius:18px;padding:14px;border:1px solid #ece7dc;}
+  .top{display:flex;gap:12px;}
+  .thumb{width:60px;height:60px;border-radius:12px;object-fit:cover;flex-shrink:0;}
+  .thumb-wrap{position:relative;width:60px;height:60px;flex-shrink:0;}
+  .thumb-badge{position:absolute;right:-4px;top:-4px;background:#8a7a3c;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+  .visor{background:#f6f3ec;border-radius:20px;padding:16px;margin:auto 16px;max-width:440px;max-height:88vh;overflow-y:auto;align-self:center;display:flex;flex-direction:column;gap:14px;}
+  .visor-item{display:flex;flex-direction:column;gap:6px;}
+  .visor-lbl{font-size:13px;font-weight:700;color:#8a8478;}
+  .visor-item img{width:100%;border-radius:14px;}
+  .visor-close{padding:13px;border-radius:12px;border:none;background:#2a2722;color:#fff;font-size:15px;font-weight:700;}
+  .thumb.empty{background:#f3efe6;display:flex;align-items:center;justify-content:center;font-size:24px;color:#b8b2a6;}
+  .headrow{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .ref{font-size:13px;font-weight:700;color:#3b6ef5;letter-spacing:.3px;}
+  .palet{color:#8a7a3c;font-weight:700;}
+  .del{background:none;border:none;color:#c4bdae;padding:4px;font-size:17px;}
+  .cat-badge{margin-left:6px;}
+  .acciones{display:flex;gap:2px;flex-shrink:0;}
+  .dup{background:none;border:none;padding:4px;font-size:16px;color:#3b6ef5;}
+  .edit{background:none;border:none;padding:4px;font-size:15px;}
+  .desc{margin:3px 0 8px;font-size:15px;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+  .precios{display:flex;align-items:center;gap:8px;}
+  .pini{font-size:14px;color:#a59e90;text-decoration:line-through;}
+  .flecha{color:#c4bdae;font-size:13px;}
+  .pweb{font-size:17px;font-weight:800;}
+  .fechas{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:12px;color:#9a9486;font-weight:600;}
+  .envio-info{display:flex;flex-wrap:wrap;gap:10px;margin-top:5px;font-size:12px;color:#8a7a3c;font-weight:700;}
+  .palet-row{display:flex;align-items:center;gap:8px;margin-top:10px;}
+  .palet-row-lbl{font-size:12px;font-weight:700;color:#8a8478;text-transform:uppercase;letter-spacing:.4px;flex-shrink:0;}
+  .palet-select{flex:1;padding:9px 12px;border-radius:10px;border:1px solid #e2d9c2;background:#fdfbf4;font-size:14px;font-weight:600;color:#8a7a3c;font-family:inherit;}
+  .badge{display:inline-block;margin-top:12px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;}
+  .estados{display:flex;gap:6px;margin-top:10px;}
+  .eb{flex:1;padding:8px 4px;border-radius:10px;border:1px solid #e2dccf;background:#faf8f2;font-size:12px;font-weight:600;color:#6e685c;}
+  .fab{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:#3b6ef5;color:#fff;border:none;box-shadow:0 8px 24px rgba(59,110,245,.4);font-size:32px;display:flex;align-items:center;justify-content:center;z-index:50;}
+  .vacio{text-align:center;padding:60px 20px;color:#9a9486;}
+  .vacio .ico{font-size:40px;color:#cfc8ba;}
+  .vacio p{font-size:15px;max-width:260px;margin:12px auto 0;line-height:1.4;}
+  .overlay{position:fixed;inset:0;background:rgba(30,28,24,.45);display:flex;align-items:flex-end;justify-content:center;z-index:100;}
+  .sheet{width:100%;max-width:520px;background:#f6f3ec;border-radius:24px 24px 0 0;padding:20px 20px max(28px,env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;}
+  .sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  .sheethead h2{margin:0;font-size:20px;font-weight:800;}
+  .close{background:#ece7dc;border:none;border-radius:50%;width:34px;height:34px;font-size:18px;color:#6e685c;}
+  .fotolabel{display:block;margin-bottom:16px;}
+  .dos-fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+  .foto-col{display:flex;flex-direction:column;}
+  .foto-lbl{font-size:12px;font-weight:700;color:#8a8478;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;}
+  .dos-fotos .fotolabel{margin-bottom:0;}
+  .dos-fotos .fotoprev{height:110px;}
+  .dos-fotos .fotoph{height:110px;}
+  .envio-box{background:#fbfaf5;border:1px solid #ece7dc;border-radius:14px;padding:12px 12px 2px;margin-bottom:14px;}
+  .envio-lbl{display:block;font-size:12px;font-weight:700;color:#8a7a3c;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px;}
+  .fotoprev{width:100%;height:160px;object-fit:cover;border-radius:16px;}
+  .fotoph{width:100%;height:120px;border-radius:16px;border:2px dashed #d6cfbf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fbfaf5;color:#9a9486;}
+  .fotoph .ico{font-size:24px;}
+  .fotoph span{font-size:13px;font-weight:600;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12px;font-weight:700;color:#8a8478;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;}
+  .input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ddd6c8;background:#fff;font-size:16px;font-family:inherit;color:#2a2722;}
+  textarea.input{min-height:64px;resize:vertical;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .save{width:100%;padding:16px;border-radius:14px;background:#3b6ef5;color:#fff;border:none;font-size:16px;font-weight:700;margin-top:8px;}
+  .save:disabled{opacity:.5;}
+  .confirm{background:#fff;border-radius:20px;padding:22px;margin:auto 20px;max-width:360px;align-self:center;}
+  .confirm p{margin:0 0 18px;font-size:16px;font-weight:600;line-height:1.4;}
+  .cbtns{display:flex;gap:10px;}
+  .cancel{flex:1;padding:13px;border-radius:12px;border:1px solid #ddd6c8;background:#fff;font-size:15px;font-weight:600;color:#6e685c;}
+  .ok{flex:1;padding:13px;border-radius:12px;border:none;background:#dc2626;color:#fff;font-size:15px;font-weight:700;}
+  .hidden{display:none;}
+  .backup{display:flex;flex-wrap:wrap;gap:8px;padding:8px 20px 16px;}
+  .bk{flex:1 1 30%;min-width:0;padding:11px 8px;border-radius:12px;border:1px solid #ddd6c8;background:#fff;font-size:12.5px;font-weight:600;color:#6e685c;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;}
+  #btn-add-file{background:#eef4ff;border-color:#c5d8ff;color:#3b6ef5;}
+  .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#2a2722;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center;}
+  .toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="mark">◧</span>
+    <div><h1>Mi stock</h1><p class="sub">Panel de ventas</p></div>
+  </header>
+
+  <section class="tareas-sec">
+    <button class="tareas-head" id="tareas-head">
+      <span class="tareas-titulo">📝 Tareas <span class="tareas-contador" id="tareas-contador"></span></span>
+      <span class="tareas-flecha" id="tareas-flecha">▸</span>
+    </button>
+    <div class="tareas-body hidden" id="tareas-body">
+      <div class="tarea-nueva">
+        <input type="text" id="tarea-input" placeholder="Nueva tarea…">
+        <div class="tarea-cats" id="tarea-cats"></div>
+        <button class="tarea-add" id="tarea-add">Añadir</button>
+      </div>
+      <div class="tareas-lista" id="tareas-lista"></div>
+    </div>
+  </section>
+  <section class="resumen">
+    <div class="stat"><div class="lbl">Vendidos</div><div class="val" id="s-vend">0</div></div>
+    <div class="stat hi"><div class="lbl">Ganado</div><div class="val" id="s-gan">0,00 €</div></div>
+    <div class="stat"><div class="lbl" id="lbl-tot">Total</div><div class="val" id="s-tot">0</div></div>
+  </section>
+  <div class="backup">
+    <button class="bk" id="btn-export">⬇ Exportar copia</button>
+    <button class="bk" id="btn-add-file">➕ Añadir desde archivo</button>
+    <button class="bk" id="btn-import">⬆ Importar copia</button>
+    <input type="file" accept="application/json,.json" id="import-input" class="hidden">
+    <input type="file" accept="application/json,.json" id="add-input" class="hidden">
+  </div>
+  <div class="buscador">
+    <div class="search-row">
+      <span class="search-ico">🔍</span>
+      <input type="text" id="buscar" placeholder="Buscar referencia, descripción o palet…">
+      <button class="search-clear hidden" id="buscar-clear">✕</button>
+    </div>
+    <button class="fechas-toggle" id="fechas-toggle">📅 Filtrar por fechas</button>
+    <div class="fechas-panel hidden" id="fechas-panel">
+      <div class="fechas-tipo">
+        <button class="ftab on" data-ft="pub">Publicación</button>
+        <button class="ftab" data-ft="venta">Venta</button>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Desde</label><input class="input" type="date" id="fdesde"></div>
+        <div class="field"><label>Hasta</label><input class="input" type="date" id="fhasta"></div>
+      </div>
+      <button class="fechas-reset" id="fechas-reset">Quitar filtro de fechas</button>
+    </div>
+  </div>
+  <div class="filtros" id="filtros"></div>
+  <div class="filtros" id="filtros-cat"></div>
+  <div class="filtros" id="filtros-palet"></div>
+  <main class="lista" id="lista"></main>
+  <button class="fab" id="fab" aria-label="Añadir artículo">+</button>
+</div>
+<div id="modalRoot"></div>
+
+<script>
+const ESTADOS={disponible:{label:"Subido a Wallapop",color:"#3b6ef5",bg:"#e8f0ff",corto:"Subido"},mano:{label:"Vendido en mano",color:"#15803d",bg:"#e3f6ea",corto:"En mano"},wallapop:{label:"Vendido por Wallapop",color:"#b45309",bg:"#fdf0dd",corto:"Wallapop"},bizum:{label:"Vendido por Bizum",color:"#7c3aed",bg:"#f0ebff",corto:"Bizum 💜"},mio:{label:"Es mío / No se vende",color:"#be123c",bg:"#fff0f3",corto:"Mío 🔒"}};
+const FILTROS=[["todos","Todos"],["disponible","Subido"],["mano","En mano"],["wallapop","Wallapop"],["bizum","Bizum"],["mio","Mío"]];
+const CATEGORIAS={muebles:{label:"Muebles",emoji:"🛋️",color:"#8a5a2b",bg:"#f6ecdf"},jardin:{label:"Jardín",emoji:"🌿",color:"#15803d",bg:"#e3f6ea"},juguetes:{label:"Juguetes",emoji:"🧸",color:"#c026a3",bg:"#fce8f8"}};
+const FILTROS_CAT=[["todos","Todas"],["muebles","🛋️ Muebles"],["jardin","🌿 Jardín"],["juguetes","🧸 Juguetes"]];
+const KEY="panel-ventas-items";
+const KEY_TAREAS="panel-ventas-tareas";
+
+const CATS={normal:{label:"General",color:"#3b6ef5",bg:"#e8f0ff"},urgente:{label:"Urgente",color:"#dc2626",bg:"#fde8e8"},idea:{label:"Idea",color:"#15803d",bg:"#e3f6ea"},recordatorio:{label:"Recordatorio",color:"#b45309",bg:"#fdf0dd"}};
+
+let items=[];
+let tareas=[];
+let catSel="normal";
+let filtro="todos";
+let filtroPalet="todos";
+let filtroCat="todos";
+let busqueda="";
+let fechaTipo="pub";
+let fDesde="";
+let fHasta="";
+
+// ===== Almacenamiento en IndexedDB (mucha más capacidad que localStorage) =====
+let _db=null;
+function abrirDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open("panel-ventas-db",1);
+    req.onupgradeneeded=e=>{
+      const db=e.target.result;
+      if(!db.objectStoreNames.contains("kv"))db.createObjectStore("kv");
+    };
+    req.onsuccess=e=>{_db=e.target.result;resolve(_db);};
+    req.onerror=e=>reject(e);
+  });
+}
+function dbGet(key){
+  return new Promise((resolve)=>{
+    if(!_db)return resolve(null);
+    const tx=_db.transaction("kv","readonly").objectStore("kv").get(key);
+    tx.onsuccess=()=>resolve(tx.result??null);
+    tx.onerror=()=>resolve(null);
+  });
+}
+function dbSet(key,value){
+  return new Promise((resolve,reject)=>{
+    if(!_db)return reject(new Error("sin db"));
+    const tx=_db.transaction("kv","readwrite").objectStore("kv").put(value,key);
+    tx.onsuccess=()=>resolve(true);
+    tx.onerror=e=>reject(e);
+  });
+}
+
+const guardar=()=>{
+  dbSet(KEY,items).catch(()=>toast("⚠️ No se pudo guardar. Revisa el espacio del móvil."));
+  return true;
+};
+const guardarTareas=()=>{
+  dbSet(KEY_TAREAS,tareas).catch(()=>{});
+};
+const fmt=v=>(v===""||v==null||isNaN(parseFloat(v)))?"—":parseFloat(v).toFixed(2).replace(".",",")+" €";
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtFecha=ts=>{if(!ts)return"";const d=new Date(ts);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();};
+
+function render(){
+  const fc=document.getElementById("filtros");
+  fc.innerHTML=FILTROS.map(([k,l])=>`<button class="chip ${filtro===k?"on":""}" data-f="${k}">${l}</button>`).join("");
+  fc.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;render();});
+
+  // Filtros por categoría
+  const fcat=document.getElementById("filtros-cat");
+  fcat.innerHTML=FILTROS_CAT.map(([k,l])=>`<button class="chip ${filtroCat===k?"on":""}" data-fc="${k}">${l}</button>`).join("");
+  fcat.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{filtroCat=b.dataset.fc;render();});
+
+  // Filtros de palet: se generan a partir de los palets existentes
+  const palets=[...new Set(items.map(i=>i.palet).filter(Boolean))]
+    .sort((a,b)=>{const na=parseFloat(a),nb=parseFloat(b);return(!isNaN(na)&&!isNaN(nb))?na-nb:String(a).localeCompare(String(b));});
+  const fp=document.getElementById("filtros-palet");
+  if(palets.length){
+    if(filtroPalet!=="todos"&&!palets.includes(filtroPalet))filtroPalet="todos";
+    fp.style.display="flex";
+    fp.innerHTML=`<button class="chip ${filtroPalet==="todos"?"on":""}" data-p="todos">Todos los palets</button>`+
+      palets.map(p=>`<button class="chip ${filtroPalet===p?"on":""}" data-p="${esc(p)}">📦 Palet ${esc(p)}</button>`).join("");
+    fp.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{filtroPalet=b.dataset.p;render();});
+  }else{fp.style.display="none";filtroPalet="todos";}
+
+  let vis=filtro==="todos"?items:items.filter(i=>i.estado===filtro);
+  if(filtroCat!=="todos")vis=vis.filter(i=>i.categoria===filtroCat);
+  if(filtroPalet!=="todos")vis=vis.filter(i=>i.palet===filtroPalet);
+
+  // Búsqueda de texto en referencia, descripción y palet
+  if(busqueda){
+    const q=busqueda.toLowerCase();
+    vis=vis.filter(i=>(`${i.referencia||""} ${i.descripcion||""} ${i.palet||""}`).toLowerCase().includes(q));
+  }
+
+  // Filtro por rango de fechas (publicación o venta)
+  if(fDesde||fHasta){
+    const campo=fechaTipo==="venta"?"fechaVenta":"fechaPub";
+    const desde=fDesde?new Date(fDesde+"T00:00:00").getTime():null;
+    const hasta=fHasta?new Date(fHasta+"T23:59:59").getTime():null;
+    vis=vis.filter(i=>{
+      const t=i[campo];
+      if(!t)return false;
+      if(desde&&t<desde)return false;
+      if(hasta&&t>hasta)return false;
+      return true;
+    });
+  }
+  // Resumen: refleja los artículos que se están viendo (con filtros aplicados)
+  const hayFiltro=filtro!=="todos"||filtroCat!=="todos"||filtroPalet!=="todos"||busqueda||fDesde||fHasta;
+  const vend=vis.filter(i=>i.estado==="mano"||i.estado==="wallapop"||i.estado==="bizum");
+  const gan=vend.reduce((s,i)=>s+(parseFloat(i.precioWeb)||0),0);
+  document.getElementById("s-vend").textContent=vend.length;
+  document.getElementById("s-gan").textContent=gan.toFixed(2).replace(".",",")+" €";
+  document.getElementById("s-tot").textContent=vis.length;
+  document.getElementById("lbl-tot").textContent=hayFiltro?"Mostrados":"Total";
+
+  const lista=document.getElementById("lista");
+  if(!vis.length){
+    lista.innerHTML=`<div class="vacio"><div class="ico">${hayFiltro?"🔍":"📦"}</div><p>${!items.length?"Aún no hay artículos. Toca + para añadir el primero.":hayFiltro?"No hay artículos que coincidan con la búsqueda o los filtros.":"Nada por aquí."}</p></div>`;
+    return;
+  }
+  lista.innerHTML=vis.map(i=>{
+    const e=ESTADOS[i.estado]||ESTADOS.disponible;
+    const baja=parseFloat(i.precioWeb)<parseFloat(i.precioInicial);
+    const tieneAmbas=i.foto&&i.fotoPaquete;
+    const thumbSrc=i.foto||i.fotoPaquete||"";
+    const thumb=thumbSrc?`<div class="thumb-wrap" data-verfotos="${i.id}"><img class="thumb" src="${thumbSrc}" alt="">${i.fotoPaquete?`<span class="thumb-badge">✉️</span>`:""}</div>`:`<div class="thumb empty">📦</div>`;
+    const btns=Object.entries(ESTADOS).map(([k,v])=>`<button class="eb" data-est="${k}" data-id="${i.id}" style="${i.estado===k?`background:${v.color};color:#fff;border-color:${v.color}`:""}">${v.corto}</button>`).join("");
+    const opts=palets.map(p=>`<option value="${esc(p)}" ${i.palet===p?"selected":""}>📦 Palet ${esc(p)}</option>`).join("");
+    const paletSel=`<select class="palet-select" data-paletid="${i.id}"><option value="" ${!i.palet?"selected":""}>📦 Sin palet</option>${opts}<option value="__nuevo__">➕ Nuevo palet…</option></select>`;
+    return `<article class="card">
+      <div class="top">${thumb}
+        <div style="flex:1;min-width:0">
+          <div class="headrow"><span class="ref">${esc(i.referencia)||"—"}${i.palet?` · <span class="palet">📦 Palet ${esc(i.palet)}</span>`:""}</span><span class="acciones"><button class="dup" data-dup="${i.id}">⧉</button><button class="edit" data-edit="${i.id}">✏️</button><button class="del" data-del="${i.id}">🗑</button></span></div>
+          <p class="desc">${esc(i.descripcion)||"Sin descripción"}</p>
+          <div class="precios"><span class="pini">${fmt(i.precioInicial)}</span><span class="flecha">→</span><span class="pweb" style="color:${baja?"#b45309":"#15803d"}">${fmt(i.precioWeb)}</span></div>
+          ${(i.fechaPub||i.fechaVenta)?`<div class="fechas">${i.fechaPub?`<span>📅 Pub. ${fmtFecha(i.fechaPub)}</span>`:""}${i.fechaVenta?`<span>✅ Venta ${fmtFecha(i.fechaVenta)}</span>`:""}</div>`:""}
+          ${(i.peso||i.medidas)?`<div class="envio-info">${i.peso?`<span>⚖️ ${esc(String(i.peso))} kg</span>`:""}${i.medidas?`<span>📐 ${esc(i.medidas)} cm</span>`:""}</div>`:""}
+        </div>
+      </div>
+      <span class="badge" style="color:${e.color};background:${e.bg}">${e.label}</span>${i.categoria&&CATEGORIAS[i.categoria]?`<span class="badge cat-badge" style="color:${CATEGORIAS[i.categoria].color};background:${CATEGORIAS[i.categoria].bg}">${CATEGORIAS[i.categoria].emoji} ${CATEGORIAS[i.categoria].label}</span>`:""}
+      <div class="palet-row"><span class="palet-row-lbl">Palet:</span>${paletSel}</div>
+      <div class="estados">${btns}</div>
+    </article>`;
+  }).join("");
+  lista.querySelectorAll("[data-verfotos]").forEach(el=>el.onclick=()=>{
+    const it=items.find(x=>x.id==el.dataset.verfotos);if(!it)return;
+    const root=document.getElementById("modalRoot");
+    const bloque=(src,tit)=>src?`<div class="visor-item"><span class="visor-lbl">${tit}</span><img src="${src}" alt=""></div>`:"";
+    root.innerHTML=`<div class="overlay"><div class="visor">${bloque(it.foto,"📦 Producto")}${bloque(it.fotoPaquete,"✉️ Paquete")}<button class="visor-close">Cerrar</button></div></div>`;
+    const ov=root.querySelector(".overlay");
+    ov.onclick=e=>{if(e.target===ov)root.innerHTML="";};
+    root.querySelector(".visor-close").onclick=()=>root.innerHTML="";
+  });
+  lista.querySelectorAll("[data-est]").forEach(b=>b.onclick=()=>{
+    const it=items.find(x=>x.id==b.dataset.id);
+    if(it){
+      it.estado=b.dataset.est;
+      const vendido=(it.estado==="mano"||it.estado==="wallapop"||it.estado==="bizum");
+      if(vendido&&!it.fechaVenta)it.fechaVenta=Date.now();
+      if(!vendido)it.fechaVenta=null;
+      guardar();render();
+    }
+  });
+  lista.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>confirmDel(b.dataset.del));
+  lista.querySelectorAll("[data-dup]").forEach(b=>b.onclick=()=>{
+    const it=items.find(x=>x.id==b.dataset.dup);if(!it)return;
+    const copia={...it,
+      id:Date.now()+Math.floor(Math.random()*1e6),
+      estado:"disponible",
+      fechaPub:Date.now(),
+      fechaVenta:null
+    };
+    // insertar la copia justo después del original
+    const idx=items.findIndex(x=>x.id==it.id);
+    items.splice(idx+1,0,copia);
+    guardar();render();
+    toast("Producto duplicado");
+  });
+  lista.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{
+    const it=items.find(x=>x.id==b.dataset.edit);if(it)openForm(it);
+  });
+  lista.querySelectorAll("[data-paletid]").forEach(sel=>sel.onchange=()=>{
+    const it=items.find(x=>x.id==sel.dataset.paletid);if(!it)return;
+    if(sel.value==="__nuevo__"){
+      const nombre=prompt("Nombre del nuevo palet:");
+      if(nombre&&nombre.trim()){it.palet=nombre.trim();guardar();render();toast("Movido a Palet "+it.palet);}
+      else{render();}
+      return;
+    }
+    it.palet=sel.value;
+    guardar();render();
+    toast(it.palet?("Movido a Palet "+it.palet):"Quitado del palet");
+  });
+}
+
+function confirmDel(id){
+  const it=items.find(x=>x.id==id);
+  const root=document.getElementById("modalRoot");
+  root.innerHTML=`<div class="overlay"><div class="confirm"><p>¿Eliminar “${esc(it.referencia||it.descripcion||"este artículo")}”?</p><div class="cbtns"><button class="cancel">Cancelar</button><button class="ok">Eliminar</button></div></div></div>`;
+  const ov=root.querySelector(".overlay");
+  ov.onclick=e=>{if(e.target===ov)root.innerHTML="";};
+  root.querySelector(".cancel").onclick=()=>root.innerHTML="";
+  root.querySelector(".ok").onclick=()=>{items=items.filter(x=>x.id!=id);guardar();render();root.innerHTML="";};
+}
+
+function openForm(edit){
+  const esEdit=!!(edit&&edit.id);
+  let foto=esEdit?(edit.foto||""):"";
+  let fotoPaquete=esEdit?(edit.fotoPaquete||""):"";
+  let estado=esEdit?edit.estado:"disponible";
+  let categoria=esEdit?(edit.categoria||""):"";
+  const root=document.getElementById("modalRoot");
+  const estadoBtns=()=>Object.entries(ESTADOS).map(([k,v])=>`<button type="button" class="eb" data-e="${k}" style="${estado===k?`background:${v.color};color:#fff;border-color:${v.color}`:""}">${v.corto}</button>`).join("");
+  const cajaFoto=(src,ph)=>src?`<img class="fotoprev" src="${src}" alt="">`:`<div class="fotoph"><div class="ico">📷</div><span>${ph}</span></div>`;
+  const val=k=>esEdit?esc(edit[k]||""):"";
+  root.innerHTML=`<div class="overlay"><div class="sheet">
+    <div class="sheethead"><h2>${esEdit?"Editar artículo":"Nuevo artículo"}</h2><button class="close">✕</button></div>
+    <div class="dos-fotos">
+      <div class="foto-col">
+        <span class="foto-lbl">📦 Producto</span>
+        <div class="fotolabel" id="fotolabel-prod"><div id="fotobox-prod">${cajaFoto(foto,"Añadir foto")}</div></div>
+        <input type="file" accept="image/*" id="finput-prod" class="hidden">
+      </div>
+      <div class="foto-col">
+        <span class="foto-lbl">✉️ Paquete</span>
+        <div class="fotolabel" id="fotolabel-paq"><div id="fotobox-paq">${cajaFoto(fotoPaquete,"Añadir foto")}</div></div>
+        <input type="file" accept="image/*" id="finput-paq" class="hidden">
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Referencia</label><input class="input" id="f-ref" placeholder="Ej. REF-001" value="${val('referencia')}"></div>
+      <div class="field"><label>Palet</label><input class="input" id="f-palet" list="lista-palets" placeholder="Elige o escribe" value="${val('palet')}" autocomplete="off"><datalist id="lista-palets">${[...new Set(items.map(x=>x.palet).filter(Boolean))].sort((a,b)=>{const na=parseFloat(a),nb=parseFloat(b);return(!isNaN(na)&&!isNaN(nb))?na-nb:String(a).localeCompare(String(b));}).map(p=>`<option value="${esc(p)}">`).join("")}</datalist><div class="palet-chips" id="palet-chips"></div></div>
+    </div>
+    <div class="field"><label>Descripción</label><textarea class="input" id="f-desc" placeholder="Qué es el artículo">${val('descripcion')}</textarea></div>
+    <div class="row2">
+      <div class="field"><label>Precio inicial</label><input class="input" id="f-pini" type="number" inputmode="decimal" placeholder="0,00 €" value="${esEdit?(edit.precioInicial||""):""}"></div>
+      <div class="field"><label>Precio en la web</label><input class="input" id="f-pweb" type="number" inputmode="decimal" placeholder="0,00 €" value="${esEdit?(edit.precioWeb||""):""}"></div>
+    </div>
+    <div class="envio-box">
+      <span class="envio-lbl">✉️ Datos de envío</span>
+      <div class="row2">
+        <div class="field"><label>Peso (kg)</label><input class="input" id="f-peso" type="number" inputmode="decimal" placeholder="0,0" value="${esEdit?(edit.peso||""):""}"></div>
+        <div class="field"><label>Medidas (cm)</label><input class="input" id="f-medidas" placeholder="L x A x Al" value="${val('medidas')}"></div>
+      </div>
+    </div>
+    <div class="field"><label>Categoría</label><div class="estados" id="f-cats">${Object.entries(CATEGORIAS).map(([k,v])=>`<button type="button" class="eb" data-cat="${k}" style="${categoria===k?`background:${v.color};color:#fff;border-color:${v.color}`:""}">${v.emoji} ${v.label}</button>`).join("")}</div></div>
+    <div class="field"><label>Estado</label><div class="estados" id="f-estados">${estadoBtns()}</div></div>
+    <button class="save" id="f-save">${esEdit?"Guardar cambios":"Guardar artículo"}</button>
+  </div></div>`;
+  const ov=root.querySelector(".overlay");
+  ov.onclick=e=>{if(e.target===ov)root.innerHTML="";};
+  root.querySelector(".close").onclick=()=>root.innerHTML="";
+  const ref=root.querySelector("#f-ref"),desc=root.querySelector("#f-desc"),save=root.querySelector("#f-save");
+  // Chips de acceso rápido a palets ya usados
+  const inPalet=root.querySelector("#f-palet");
+  const chips=root.querySelector("#palet-chips");
+  const paletsUsados=[...new Set(items.map(x=>x.palet).filter(Boolean))].sort((a,b)=>{const na=parseFloat(a),nb=parseFloat(b);return(!isNaN(na)&&!isNaN(nb))?na-nb:String(a).localeCompare(String(b));});
+  const pintarChips=()=>{
+    chips.innerHTML=paletsUsados.map(p=>`<button type="button" class="pchip ${inPalet.value.trim()===p?"on":""}" data-p="${esc(p)}">📦 ${esc(p)}</button>`).join("");
+    chips.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
+      inPalet.value=inPalet.value.trim()===b.dataset.p?"":b.dataset.p;pintarChips();
+    });
+  };
+  pintarChips();
+  inPalet.oninput=pintarChips;
+  // Manejo de foto reutilizable para producto y paquete
+  const cargarFoto=(inputId,labelId,boxId,asignar)=>{
+    const finput=root.querySelector("#"+inputId);
+    root.querySelector("#"+labelId).onclick=e=>{if(e.target!==finput)finput.click();};
+    finput.onchange=ev=>{
+      const file=ev.target.files&&ev.target.files[0];if(!file)return;
+      root.querySelector("#"+boxId).innerHTML=`<div class="fotoph"><div class="ico">⏳</div><span>Cargando…</span></div>`;
+      const r=new FileReader();
+      r.onload=()=>{
+        const img=new Image();
+        img.onload=()=>{
+          const max=800;let{width:w,height:h}=img;
+          if(w>max||h>max){const s=Math.min(max/w,max/h);w=Math.round(w*s);h=Math.round(h*s);}
+          const c=document.createElement("canvas");c.width=w;c.height=h;
+          c.getContext("2d").drawImage(img,0,0,w,h);
+          const dataUrl=c.toDataURL("image/jpeg",0.72);
+          asignar(dataUrl);
+          root.querySelector("#"+boxId).innerHTML=`<img class="fotoprev" src="${dataUrl}" alt="">`;
+        };
+        img.onerror=()=>{asignar(r.result);root.querySelector("#"+boxId).innerHTML=`<img class="fotoprev" src="${r.result}" alt="">`;};
+        img.src=r.result;
+      };
+      r.onerror=()=>toast("No se pudo leer la imagen");
+      r.readAsDataURL(file);
+    };
+  };
+  cargarFoto("finput-prod","fotolabel-prod","fotobox-prod",v=>{foto=v;});
+  cargarFoto("finput-paq","fotolabel-paq","fotobox-paq",v=>{fotoPaquete=v;});
+  const estDiv=root.querySelector("#f-estados");
+  const refreshEst=()=>{estDiv.innerHTML=estadoBtns();bindEst();};
+  const bindEst=()=>estDiv.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{estado=b.dataset.e;refreshEst();});
+  bindEst();
+  // Selección de categoría (permite deseleccionar tocando de nuevo)
+  const catDiv=root.querySelector("#f-cats");
+  const refreshCat=()=>{
+    catDiv.innerHTML=Object.entries(CATEGORIAS).map(([k,v])=>`<button type="button" class="eb" data-cat="${k}" style="${categoria===k?`background:${v.color};color:#fff;border-color:${v.color}`:""}">${v.emoji} ${v.label}</button>`).join("");
+    bindCat();
+  };
+  const bindCat=()=>catDiv.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{categoria=categoria===b.dataset.cat?"":b.dataset.cat;refreshCat();});
+  bindCat();
+  save.onclick=()=>{
+    if(!ref.value.trim()&&!desc.value.trim()){
+      toast("Escribe al menos una referencia o descripción");
+      ref.focus();
+      return;
+    }
+    const datos={referencia:ref.value,palet:root.querySelector("#f-palet").value.trim(),descripcion:desc.value,categoria,precioInicial:root.querySelector("#f-pini").value,precioWeb:root.querySelector("#f-pweb").value,peso:root.querySelector("#f-peso").value,medidas:root.querySelector("#f-medidas").value.trim(),estado,foto,fotoPaquete};
+    const vendido=(estado==="mano"||estado==="wallapop"||estado==="bizum");
+    if(esEdit){
+      const it=items.find(x=>x.id===edit.id);
+      Object.assign(it,datos);
+      if(vendido&&!it.fechaVenta)it.fechaVenta=Date.now();
+      if(!vendido)it.fechaVenta=null;
+      toast("Cambios guardados");
+    }else{
+      items.unshift({id:Date.now(),...datos,fechaPub:Date.now(),fechaVenta:vendido?Date.now():null});
+    }
+    guardar();render();root.innerHTML="";
+  };
+}
+
+// ===== TAREAS =====
+function renderTareas(){
+  // contador de pendientes
+  const pend=tareas.filter(t=>!t.done).length;
+  document.getElementById("tareas-contador").textContent=pend?pend:"";
+
+  // botones de categoría en el formulario
+  const cont=document.getElementById("tarea-cats");
+  cont.innerHTML=Object.entries(CATS).map(([k,v])=>`<button type="button" class="tcat" data-c="${k}" style="${catSel===k?`background:${v.color};color:#fff;border-color:${v.color}`:""}">${v.label}</button>`).join("");
+  cont.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{catSel=b.dataset.c;renderTareas();});
+
+  // lista de tareas: pendientes primero, luego hechas; urgentes arriba
+  const orden={urgente:0,recordatorio:1,normal:2,idea:3};
+  const lista=document.getElementById("tareas-lista");
+  const ord=[...tareas].sort((a,b)=>(a.done-b.done)||((orden[a.cat]??9)-(orden[b.cat]??9))||(b.id-a.id));
+  if(!tareas.length){
+    lista.innerHTML=`<div class="tareas-vacio">No hay tareas. Añade la primera arriba ☝️</div>`;
+    return;
+  }
+  lista.innerHTML=ord.map(t=>{
+    const c=CATS[t.cat]||CATS.normal;
+    return `<div class="tarea ${t.done?"done":""}" style="border-left-color:${c.color}">
+      <button class="tarea-check" data-tdone="${t.id}">${t.done?"✓":""}</button>
+      <div class="tarea-texto">
+        ${t.cat!=="normal"?`<span class="tarea-cat-lbl" style="color:${c.color};background:${c.bg}">${c.label}</span><br>`:""}
+        ${esc(t.texto)}
+      </div>
+      <button class="tarea-del" data-tdel="${t.id}">🗑</button>
+    </div>`;
+  }).join("");
+  lista.querySelectorAll("[data-tdone]").forEach(b=>b.onclick=()=>{
+    const t=tareas.find(x=>x.id==b.dataset.tdone);if(t){t.done=!t.done;guardarTareas();renderTareas();}
+  });
+  lista.querySelectorAll("[data-tdel]").forEach(b=>b.onclick=()=>{
+    tareas=tareas.filter(x=>x.id!=b.dataset.tdel);guardarTareas();renderTareas();
+  });
+}
+
+function addTarea(){
+  const inp=document.getElementById("tarea-input");
+  const txt=inp.value.trim();
+  if(!txt){inp.focus();return;}
+  tareas.unshift({id:Date.now(),texto:txt,cat:catSel,done:false});
+  guardarTareas();inp.value="";renderTareas();
+}
+
+document.getElementById("tareas-head").onclick=()=>{
+  const body=document.getElementById("tareas-body");
+  const abierto=body.classList.toggle("hidden")===false;
+  document.getElementById("tareas-flecha").classList.toggle("abierta",abierto);
+};
+document.getElementById("tarea-add").onclick=addTarea;
+document.getElementById("tarea-input").onkeydown=e=>{if(e.key==="Enter")addTarea();};
+
+document.getElementById("fab").onclick=()=>openForm();
+
+// Buscador de texto
+const inputBuscar=document.getElementById("buscar");
+const btnClear=document.getElementById("buscar-clear");
+inputBuscar.oninput=()=>{busqueda=inputBuscar.value.trim();btnClear.classList.toggle("hidden",!busqueda);render();};
+btnClear.onclick=()=>{inputBuscar.value="";busqueda="";btnClear.classList.add("hidden");render();};
+
+// Panel de fechas plegable
+const fToggle=document.getElementById("fechas-toggle");
+const fPanel=document.getElementById("fechas-panel");
+fToggle.onclick=()=>{const abierto=fPanel.classList.toggle("hidden")===false;fToggle.classList.toggle("on",abierto);};
+
+// Pestañas publicación / venta
+document.querySelectorAll(".ftab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".ftab").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");fechaTipo=b.dataset.ft;actualizarToggleFechas();render();
+});
+
+// Inputs de fecha
+const inDesde=document.getElementById("fdesde"),inHasta=document.getElementById("fhasta");
+inDesde.onchange=()=>{fDesde=inDesde.value;actualizarToggleFechas();render();};
+inHasta.onchange=()=>{fHasta=inHasta.value;actualizarToggleFechas();render();};
+document.getElementById("fechas-reset").onclick=()=>{
+  fDesde="";fHasta="";inDesde.value="";inHasta.value="";actualizarToggleFechas();render();
+};
+function actualizarToggleFechas(){
+  const activo=!!(fDesde||fHasta);
+  fToggle.textContent=activo?`📅 Fechas (${fechaTipo==="venta"?"venta":"publicación"}) ✓`:"📅 Filtrar por fechas";
+}
+
+// Toast
+let toastTimer;
+function toast(msg){
+  let t=document.getElementById("toast");
+  if(!t){t=document.createElement("div");t.id="toast";t.className="toast";document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400);
+}
+
+// Exportar: descarga un .json con todo el inventario
+document.getElementById("btn-export").onclick=()=>{
+  if(!items.length){toast("No hay artículos que exportar");return;}
+  const data=JSON.stringify({app:"mi-stock",version:1,fecha:new Date().toISOString(),items,tareas},null,2);
+  const blob=new Blob([data],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  const f=new Date();
+  const stamp=f.getFullYear()+"-"+String(f.getMonth()+1).padStart(2,"0")+"-"+String(f.getDate()).padStart(2,"0");
+  a.href=url;a.download="mi-stock-"+stamp+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
+  toast("Copia exportada ("+items.length+" artículos)");
+};
+
+// Importar: lee un .json y sustituye el inventario tras confirmar
+// Normaliza un artículo importado al formato interno
+function normalizar(i){
+  return {id:i.id||Date.now()+Math.floor(Math.random()*1e6),referencia:i.referencia||"",palet:i.palet||"",descripcion:i.descripcion||"",categoria:CATEGORIAS[i.categoria]?i.categoria:"",precioInicial:i.precioInicial||"",precioWeb:i.precioWeb||"",peso:i.peso||"",medidas:i.medidas||"",estado:ESTADOS[i.estado]?i.estado:"disponible",foto:i.foto||"",fotoPaquete:i.fotoPaquete||"",fechaPub:i.fechaPub||null,fechaVenta:i.fechaVenta||null};
+}
+
+// AÑADIR desde archivo (fusiona, no reemplaza)
+document.getElementById("btn-add-file").onclick=()=>document.getElementById("add-input").click();
+document.getElementById("add-input").onchange=ev=>{
+  const file=ev.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let parsed;
+    try{parsed=JSON.parse(r.result);}catch(e){toast("Archivo no válido");ev.target.value="";return;}
+    const imp=Array.isArray(parsed)?parsed:parsed.items;
+    if(!Array.isArray(imp)){toast("El archivo no contiene referencias válidas");ev.target.value="";return;}
+    confirmAdd(imp);
+  };
+  r.readAsText(file);
+  ev.target.value="";
+};
+
+function confirmAdd(imp){
+  const idsActuales=new Set(items.map(i=>String(i.id)));
+  const refsActuales=new Set(items.map(i=>(i.referencia||"").trim().toLowerCase()).filter(Boolean));
+
+  const nuevosDirectos=[];   // referencia que no tienes → añadir sin preguntar
+  const ambiguos=[];         // misma referencia, id distinto → preguntar
+  let mismoRegistro=0;       // mismo id → ya importado, omitir en silencio
+
+  imp.forEach(i=>{
+    if(i.id&&idsActuales.has(String(i.id))){mismoRegistro++;return;}
+    const ref=(i.referencia||"").trim().toLowerCase();
+    if(ref&&refsActuales.has(ref))ambiguos.push(i);
+    else nuevosDirectos.push(i);
+  });
+
+  // Procesa los ambiguos uno a uno y al final aplica todo
+  let idx=0;
+  const aAdd=[...nuevosDirectos];
+  const finalizar=()=>{
+    if(!aAdd.length){toast("No se añadió ninguna referencia nueva");document.getElementById("modalRoot").innerHTML="";return;}
+    const idsUsados=new Set(items.map(x=>String(x.id)));
+    const norm=aAdd.map(a=>{
+      const n=normalizar(a);
+      // Si el id ya existe (otra unidad física con mismo id de origen), generamos uno propio
+      while(idsUsados.has(String(n.id)))n.id=Date.now()+Math.floor(Math.random()*1e6);
+      idsUsados.add(String(n.id));
+      return n;
+    });
+    items=[...norm,...items];
+    guardar();render();document.getElementById("modalRoot").innerHTML="";
+    toast(norm.length+" artículo(s) añadidos");
+  };
+
+  const root=document.getElementById("modalRoot");
+
+  // Pregunta para cada referencia repetida
+  const preguntarSiguiente=()=>{
+    if(idx>=ambiguos.length){finalizar();return;}
+    const it=ambiguos[idx];
+    const yaTengo=items.filter(x=>(x.referencia||"").trim().toLowerCase()===(it.referencia||"").trim().toLowerCase()).length;
+    root.innerHTML=`<div class="overlay"><div class="confirm">
+      <p>La referencia <b>${esc(it.referencia)}</b> ya existe (tienes ${yaTengo} unidad/es).<br><br>
+      <span style="color:#8a8478;font-size:14px">"${esc(it.descripcion||"sin descripción")}"</span><br><br>
+      ¿Es una <b>unidad nueva</b> o la <b>misma</b> que ya tienes?</p>
+      <div class="cbtns"><button class="cancel" id="a-misma">Es la misma (omitir)</button><button class="ok" id="a-nueva" style="background:#15803d">Unidad nueva (añadir)</button></div>
+      ${ambiguos.length>1?`<button class="fechas-reset" id="a-todas-nuevas" style="margin-top:10px">Añadir todas las ${ambiguos.length-idx} restantes como nuevas</button><button class="fechas-reset" id="a-todas-omitir" style="margin-top:6px">Omitir todas las restantes</button>`:""}
+      <p style="margin:12px 0 0;font-size:12px;color:#9a9486;text-align:center">${idx+1} de ${ambiguos.length}</p>
+    </div></div>`;
+    root.querySelector("#a-nueva").onclick=()=>{aAdd.push(it);idx++;preguntarSiguiente();};
+    root.querySelector("#a-misma").onclick=()=>{idx++;preguntarSiguiente();};
+    const todasN=root.querySelector("#a-todas-nuevas");
+    if(todasN)todasN.onclick=()=>{for(let k=idx;k<ambiguos.length;k++)aAdd.push(ambiguos[k]);idx=ambiguos.length;preguntarSiguiente();};
+    const todasO=root.querySelector("#a-todas-omitir");
+    if(todasO)todasO.onclick=()=>{idx=ambiguos.length;preguntarSiguiente();};
+  };
+
+  // Resumen inicial
+  root.innerHTML=`<div class="overlay"><div class="confirm">
+    <p>Del archivo (${imp.length} artículo/s):<br><br>
+    ✅ <b>${nuevosDirectos.length}</b> con referencia nueva → se añaden<br>
+    ${ambiguos.length?`❓ <b>${ambiguos.length}</b> con referencia repetida → te preguntaré una a una<br>`:""}
+    ${mismoRegistro?`<span style="color:#9a9486">↩️ ${mismoRegistro} ya estaban (mismo registro) → se omiten</span>`:""}
+    </p>
+    <div class="cbtns"><button class="cancel">Cancelar</button><button class="ok" style="background:#3b6ef5">Continuar</button></div>
+  </div></div>`;
+  const ov=root.querySelector(".overlay");
+  ov.onclick=e=>{if(e.target===ov)root.innerHTML="";};
+  root.querySelector(".cancel").onclick=()=>root.innerHTML="";
+  root.querySelector(".ok").onclick=()=>{if(ambiguos.length)preguntarSiguiente();else finalizar();};
+}
+
+document.getElementById("btn-import").onclick=()=>document.getElementById("import-input").click();
+document.getElementById("import-input").onchange=ev=>{
+  const file=ev.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let parsed;
+    try{parsed=JSON.parse(r.result);}catch(e){toast("Archivo no válido");ev.target.value="";return;}
+    const imp=Array.isArray(parsed)?parsed:parsed.items;
+    if(!Array.isArray(imp)){toast("El archivo no contiene una copia válida");ev.target.value="";return;}
+    confirmImport(imp,Array.isArray(parsed.tareas)?parsed.tareas:null);
+  };
+  r.readAsText(file);
+  ev.target.value="";
+};
+
+function confirmImport(imp,tareasImp){
+  const root=document.getElementById("modalRoot");
+  root.innerHTML=`<div class="overlay"><div class="confirm"><p>⚠️ <b>Reemplazar</b> todo el inventario.<br><br>Se borrarán tus ${items.length} artículos actuales y se quedarán solo los <b>${imp.length}</b> de este archivo. ¿Continuar?<br><br><span style="color:#8a8478;font-size:14px">Si lo que quieres es sumar, usa "Añadir desde archivo".</span></p><div class="cbtns"><button class="cancel">Cancelar</button><button class="ok" style="background:#dc2626">Reemplazar</button></div></div></div>`;
+  const ov=root.querySelector(".overlay");
+  ov.onclick=e=>{if(e.target===ov)root.innerHTML="";};
+  root.querySelector(".cancel").onclick=()=>root.innerHTML="";
+  root.querySelector(".ok").onclick=()=>{
+    items=imp.map(normalizar);
+    if(tareasImp){tareas=tareasImp;guardarTareas();renderTareas();}
+    guardar();render();root.innerHTML="";toast("Inventario reemplazado");
+  };
+}
+
+// ===== Arranque: abrir DB, cargar datos y migrar desde localStorage si hace falta =====
+async function iniciar(){
+  try{
+    await abrirDB();
+    let itemsDB=await dbGet(KEY);
+    let tareasDB=await dbGet(KEY_TAREAS);
+
+    // Migración automática desde el sistema antiguo (localStorage) la primera vez
+    if(itemsDB==null){
+      let viejos=[];
+      try{viejos=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){viejos=[];}
+      if(viejos.length){
+        items=viejos;
+        await dbSet(KEY,items);
+        toast("✅ Datos migrados a la nueva memoria ("+items.length+")");
+      }else{
+        items=[];
+      }
+    }else{
+      items=itemsDB;
+    }
+
+    if(tareasDB==null){
+      let vt=[];
+      try{vt=JSON.parse(localStorage.getItem(KEY_TAREAS))||[];}catch(e){vt=[];}
+      tareas=vt;
+      if(vt.length)await dbSet(KEY_TAREAS,tareas);
+    }else{
+      tareas=tareasDB;
+    }
+  }catch(e){
+    try{items=JSON.parse(localStorage.getItem(KEY))||[];}catch(_){items=[];}
+    try{tareas=JSON.parse(localStorage.getItem(KEY_TAREAS))||[];}catch(_){tareas=[];}
+    toast("Aviso: usando memoria básica");
+  }
+  render();
+  renderTareas();
+}
+iniciar();
+
+// Service worker para uso offline
+if("serviceWorker"in navigator){
+  const sw=`self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>self.clients.claim());self.addEventListener("fetch",e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});`;
+  const blob=new Blob([sw],{type:"text/javascript"});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+</script>
+</body>
+</html>
