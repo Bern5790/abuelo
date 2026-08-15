@@ -67,29 +67,32 @@ async function cargarCatalogo(){
     if(!r.ok) throw new Error(r.status);
     const d = await r.json();
     const items = Array.isArray(d) ? d : (d.items || []);
-    if(items.length) PRODUCTOS = items.map(p => ({
-      ref:     p.ref || "",
-      nombre:  p.nombre || p.titulo || "",
-      cat:     p.cat || "Otros",
-      estado:  p.estado || p.grado || "A",
-      tienda:  Number(p.tienda ?? p.pTienda) || 0,
-      precio:  Number(p.precio) || 0,
-      img:     p.img === undefined ? ("fotos/" + p.ref + ".jpg") : p.img,
-      detalle: [p.medidas ? p.medidas + " cm" : "", p.detalle || p.desc || ""]
-                 .filter(Boolean).join(" · ")
-    }));
+    if(items.length) PRODUCTOS = items.map(p => {
+      const principal = p.img === undefined ? ("fotos/" + p.ref + ".jpg") : p.img;
+      /* imgs es la galería; si no viene, se usa la foto principal sola */
+      const galeria = Array.isArray(p.imgs) && p.imgs.length ? p.imgs
+                    : (principal ? [principal] : []);
+      return {
+        ref:     p.ref || "",
+        nombre:  p.nombre || p.titulo || "",
+        cat:     p.cat || "Otros",
+        estado:  p.estado || p.grado || "A",
+        tienda:  Number(p.tienda ?? p.pTienda) || 0,
+        precio:  Number(p.precio) || 0,
+        img:     galeria[0] || "",
+        imgs:    galeria,
+        detalle: [p.medidas ? p.medidas + " cm" : "", p.detalle || p.desc || ""]
+                   .filter(Boolean).join(" · ")
+      };
+    });
   }catch(e){
     console.warn("productos.json no disponible; se muestran los ejemplos:", e);
   }
+  /* los ejemplos también necesitan el array */
+  PRODUCTOS = PRODUCTOS.map(p => p.imgs ? p : {...p, imgs: p.img ? [p.img] : []});
 }
 
 /* ---------- foto o marcador ---------- */
-function foto(p, relleno){
-  if(p.img) return `<img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy"
-      style="width:100%;height:100%;object-fit:contain;background:var(--color-neutral-100);padding:${relleno}"
-      onerror="this.replaceWith(marcadorFoto())">`;
-  return `<div class="ficha-foto-vacia">Foto pendiente</div>`;
-}
 function marcadorFoto(){
   const d = document.createElement("div");
   d.className = "ficha-foto-vacia";
@@ -98,15 +101,42 @@ function marcadorFoto(){
 }
 window.marcadorFoto = marcadorFoto;
 
+/* ---------- galería de una ficha ---------- */
+function galeria(p, i){
+  if(!p.imgs.length) return `<div class="ficha-foto-vacia">Foto pendiente</div>`;
+
+  const principal = `<img data-principal="${i}" src="${esc(p.imgs[0])}" alt="${esc(p.nombre)}" loading="lazy"
+      style="width:100%;height:100%;object-fit:contain;background:var(--color-neutral-100);padding:6%;cursor:zoom-in"
+      onerror="this.replaceWith(marcadorFoto())">`;
+
+  if(p.imgs.length < 2) return principal;
+
+  const tiras = p.imgs.map((src, n) => `
+    <button type="button" data-mini="${i}" data-n="${n}" aria-label="Foto ${n+1}"
+      style="flex:none;width:46px;height:46px;padding:0;border-radius:9px;cursor:pointer;overflow:hidden;
+             background:var(--color-neutral-100);
+             border:2px solid ${n===0 ? "var(--color-accent-800)" : "transparent"};
+             opacity:${n===0 ? 1 : .62};transition:opacity .2s,border-color .2s">
+      <img src="${esc(src)}" alt="" loading="lazy"
+        style="width:100%;height:100%;object-fit:contain;display:block">
+    </button>`).join("");
+
+  return principal + `
+    <div data-tira="${i}" style="position:absolute;left:0;right:0;bottom:0;display:flex;gap:7px;
+      padding:9px 12px;overflow-x:auto;background:linear-gradient(to top,rgba(32,30,29,.55),transparent);
+      scrollbar-width:none">${tiras}</div>`;
+}
+
 /* ---------- tarjeta del catálogo ---------- */
-function tarjeta(p){
+function tarjeta(p, i){
   const etiqueta = CONFIG.etiquetas[p.estado] || CONFIG.etiquetas.A;
   const msg = `Hola, me interesa "${p.nombre}"${p.ref ? " (ref. " + p.ref + ")" : ""}. ¿Sigue disponible?`;
   return `
   <article data-cat="${slug(p.cat)}" style="background: var(--color-bg); border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm)">
     <div style="position: relative; aspect-ratio: 4 / 3; background: var(--color-neutral-200)">
-      ${foto(p, "6%")}
+      ${galeria(p, i)}
       <span style="position: absolute; top: 14px; left: 14px; background: var(--color-accent-2-700); color: #f3f7ea; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; pointer-events: none">${esc(etiqueta)}</span>
+      ${p.imgs.length > 1 ? `<span style="position:absolute;top:14px;right:14px;background:rgba(32,30,29,.72);color:#fff8f0;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;pointer-events:none">${p.imgs.length} fotos</span>` : ""}
     </div>
     <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1">
       <h3 style="font-family: var(--font-heading); font-size: 1.3rem; line-height: 1.15; margin: 0">${esc(p.nombre)}</h3>
@@ -118,6 +148,73 @@ function tarjeta(p){
       <a href="#" data-wa="${esc(msg)}" style="margin-top: 6px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; background: var(--color-accent-200); color: var(--color-accent-800); font-family: var(--font-heading); font-size: 15px; text-decoration: none; padding: 11px 18px" style-hover="background: var(--color-accent-300)">Preguntar por este</a>
     </div>
   </article>`;
+}
+
+/* ---------- interacción de las galerías ---------- */
+function activarGalerias(raiz){
+  raiz.addEventListener("click", e => {
+    const mini = e.target.closest("[data-mini]");
+    if(mini){
+      const i = +mini.dataset.mini, n = +mini.dataset.n;
+      const grande = raiz.querySelector(`[data-principal="${i}"]`);
+      if(grande && grande.tagName === "IMG") grande.src = PRODUCTOS[i].imgs[n];
+      raiz.querySelectorAll(`[data-mini="${i}"]`).forEach(b => {
+        const on = b === mini;
+        b.style.borderColor = on ? "var(--color-accent-800)" : "transparent";
+        b.style.opacity = on ? "1" : ".62";
+      });
+      return;
+    }
+    const grande = e.target.closest("[data-principal]");
+    if(grande){
+      const i = +grande.dataset.principal;
+      const actual = PRODUCTOS[i].imgs.findIndex(s => grande.src.endsWith(s));
+      abrirVisor(i, actual < 0 ? 0 : actual);
+    }
+  });
+}
+
+/* ---------- visor a pantalla completa ---------- */
+function abrirVisor(i, inicio = 0){
+  const p = PRODUCTOS[i];
+  if(!p || !p.imgs.length) return;
+  let n = inicio;
+
+  const velo = document.createElement("div");
+  velo.setAttribute("role", "dialog");
+  velo.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(32,30,29,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px";
+  velo.innerHTML = `
+    <button data-cerrar aria-label="Cerrar" style="position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:999px;border:none;background:rgba(255,248,240,.16);color:#fff8f0;font-size:20px;cursor:pointer">✕</button>
+    <img data-foto src="${esc(p.imgs[n])}" alt="${esc(p.nombre)}" style="max-width:min(1000px,92vw);max-height:72vh;object-fit:contain;border-radius:14px;background:#fff">
+    <p style="margin:0;color:#fff8f0;font-family:var(--font-heading);font-size:1.1rem;text-align:center">${esc(p.nombre)}</p>
+    ${p.imgs.length > 1 ? `
+      <div style="display:flex;align-items:center;gap:16px">
+        <button data-ir="-1" aria-label="Anterior" style="width:46px;height:46px;border-radius:999px;border:none;background:rgba(255,248,240,.16);color:#fff8f0;font-size:19px;cursor:pointer">‹</button>
+        <span data-cuenta style="color:#fff8f0;font-size:14px;font-variant-numeric:tabular-nums">${n+1} / ${p.imgs.length}</span>
+        <button data-ir="1" aria-label="Siguiente" style="width:46px;height:46px;border-radius:999px;border:none;background:rgba(255,248,240,.16);color:#fff8f0;font-size:19px;cursor:pointer">›</button>
+      </div>` : ""}`;
+
+  const foto = velo.querySelector("[data-foto]");
+  const cuenta = velo.querySelector("[data-cuenta]");
+  const mostrar = k => {
+    n = (k + p.imgs.length) % p.imgs.length;
+    foto.src = p.imgs[n];
+    if(cuenta) cuenta.textContent = `${n+1} / ${p.imgs.length}`;
+  };
+  const cerrar = () => { velo.remove(); document.removeEventListener("keydown", teclas); };
+  const teclas = e => {
+    if(e.key === "Escape") cerrar();
+    if(e.key === "ArrowRight") mostrar(n+1);
+    if(e.key === "ArrowLeft")  mostrar(n-1);
+  };
+
+  velo.addEventListener("click", e => {
+    const ir = e.target.closest("[data-ir]");
+    if(ir) return mostrar(n + Number(ir.dataset.ir));
+    if(e.target.closest("[data-cerrar]") || e.target === velo) cerrar();
+  });
+  document.addEventListener("keydown", teclas);
+  document.body.appendChild(velo);
 }
 
 /* ---------- catálogo: filtros + rejilla ---------- */
@@ -136,12 +233,13 @@ function pintarCatalogo(){
   }
 
   rejilla.innerHTML = PRODUCTOS.length
-    ? PRODUCTOS.map(tarjeta).join("")
+    ? PRODUCTOS.map((p,i) => tarjeta(p,i)).join("")
     : `<p class="sin-resultados">Ahora mismo no hay nada colgado. Escríbeme y te digo qué tengo en el almacén.</p>`;
 
   ponerEnlacesWA(rejilla);
   activarHoverFichas();
   aplicarStyleHover(rejilla);
+  activarGalerias(rejilla);
 
   if(filtros){
     const botones = [...filtros.querySelectorAll("[data-filtro]")];
