@@ -83,6 +83,48 @@ input[type=file]{display:none}
   white-space:nowrap}
 .envoltorio{overflow-x:auto;border-radius:12px;margin-bottom:2rem}
 
+/* celda de fotos */
+.celda-fotos{position:relative;cursor:pointer;border:0;background:none;padding:0;display:block}
+.celda-fotos .vacia{width:52px;height:40px;border-radius:5px;border:1px dashed var(--linea);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--ink-soft);
+  background:#fff}
+.contador{position:absolute;right:-6px;top:-6px;background:var(--verde);color:#fff;
+  font-family:var(--f-mono);font-size:.6rem;min-width:16px;height:16px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;padding:0 4px;border:1.5px solid var(--surface)}
+.contador.una{background:var(--ink-soft)}
+
+/* gestor de galería */
+.velo{position:fixed;inset:0;background:rgba(32,30,29,.55);z-index:100;display:flex;
+  align-items:center;justify-content:center;padding:1.2rem}
+.modal{background:var(--surface);border-radius:16px;padding:1.4rem;width:min(720px,100%);
+  max-height:90vh;overflow:auto}
+.modal-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;
+  margin-bottom:1rem}
+.modal-cab h2{margin:0}
+.modal-cab .ref{font-family:var(--f-mono);font-size:.78rem;color:var(--ink-soft)}
+.cerrar{border:1px solid var(--linea);background:#fff;border-radius:999px;width:34px;height:34px;
+  font-size:1rem;cursor:pointer;color:var(--ink);flex:none}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem;
+  margin-bottom:1.1rem}
+.gitem{border:1px solid var(--linea);border-radius:10px;overflow:hidden;background:#fff;
+  position:relative}
+.gitem.principal{border-color:var(--verde);border-width:2px}
+.gitem img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#fff}
+.gitem .barra{display:flex;gap:.25rem;padding:.35rem;border-top:1px solid var(--linea)}
+.gitem .barra button{flex:1;border:0;background:rgba(28,30,28,.06);border-radius:5px;
+  font:inherit;font-size:.7rem;padding:.3rem;cursor:pointer;color:var(--ink)}
+.gitem .barra button:hover{background:rgba(28,30,28,.14)}
+.gitem .barra .quitar:hover{background:#f7d7d4}
+.marca{position:absolute;left:.4rem;top:.4rem;background:var(--verde);color:#fff;
+  font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;padding:.15rem .4rem;
+  border-radius:4px;text-transform:uppercase}
+.soltar-fotos{border:2px dashed var(--linea);border-radius:12px;padding:1.6rem;text-align:center;
+  cursor:pointer;background:#fff;transition:border-color .2s var(--ease)}
+.soltar-fotos:hover,.soltar-fotos.activa{border-color:var(--verde)}
+.soltar-fotos b{display:block;font-family:var(--f-display);font-size:1rem}
+.soltar-fotos span{font-size:.82rem;color:var(--ink-soft)}
+.modal .aviso{margin:1rem 0 0}
+
 .aviso{font-size:.82rem;color:var(--ink-soft);margin:1rem 0 2rem}
 .aviso strong{color:var(--ink)}
 .oculto{display:none}
@@ -114,7 +156,7 @@ footer{border-top:1px solid var(--linea);padding-block:2rem;margin-top:3rem;
   <div class="wrap">
     <p class="eyebrow">El Abuelo de las Gangas · Herramienta interna</p>
     <h1>Panel Web</h1>
-    <p class="sub">Convierte la exportación de Panel de Ventas en el catálogo de la web. No sube nada a ningún sitio: todo ocurre en tu navegador.</p>
+    <p class="sub">Convierte la exportación de Panel de Ventas en el catálogo de la web. No sube nada a ningún sitio salvo cuando tú pulsas Publicar.</p>
   </div>
 </header>
 
@@ -123,13 +165,13 @@ footer{border-top:1px solid var(--linea);padding-block:2rem;margin-top:3rem;
   <div class="pasos">
     <div class="p"><b>PASO 1</b><span>En Panel de Ventas, exporta el JSON como siempre.</span></div>
     <div class="p"><b>PASO 2</b><span>Suéltalo aquí abajo. Salen tus productos disponibles.</span></div>
-    <div class="p"><b>PASO 3</b><span>Pon categoría y grado a cada uno. Lo demás viene puesto.</span></div>
-    <div class="p"><b>PASO 4</b><span>Descarga <span class="mono">productos.json</span> y <span class="mono">fotos.zip</span> y súbelos a GitHub.</span></div>
+    <div class="p"><b>PASO 3</b><span>Pon categoría, grado y las fotos de cada uno.</span></div>
+    <div class="p"><b>PASO 4</b><span>Pulsa <b>Publicar en la web</b> y listo.</span></div>
   </div>
 
   <label class="soltar" id="soltar">
     <h2>Suelta aquí el archivo del panel</h2>
-    <p>O haz clic para buscarlo. Es el <span class="mono">.json</span> que exporta Panel de Ventas.</p>
+    <p>O haz clic para buscarlo. Es el <span class="mono">mi-stock-….json</span> que exporta Panel de Ventas.</p>
     <input type="file" id="archivo" accept=".json,application/json">
   </label>
 
@@ -201,7 +243,7 @@ footer{border-top:1px solid var(--linea);padding-block:2rem;margin-top:3rem;
       <table class="tabla">
         <thead>
           <tr>
-            <th>Web</th><th>Foto</th><th>Ref.</th><th>Título en la web</th>
+            <th>Web</th><th>Fotos</th><th>Ref.</th><th>Título en la web</th>
             <th>Descripción corta</th><th>Categoría</th><th>Estado</th>
             <th>P. tienda</th><th>P. Recurado</th><th>Dto.</th><th>Estado</th>
           </tr>
@@ -212,9 +254,10 @@ footer{border-top:1px solid var(--linea);padding-block:2rem;margin-top:3rem;
 
     <p class="aviso">
       <strong>Qué hace con tus datos.</strong> Publica solo lo que tengas marcado en la columna Web (por defecto, los <span class="mono">disponible</span>).
+      Pulsa la miniatura de cualquier producto para <strong>añadir más fotos</strong>, cambiar cuál es la principal o quitarlas.
       El precio tachado sale de <span class="mono">precioInicial</span> y el precio de venta de <span class="mono">precioWeb</span>: cámbialos aquí si no cuadran.
-      Las fotos se reducen a 900 px de ancho y se guardan como <span class="mono">fotos/REFERENCIA.jpg</span>.
-      Tus ediciones de categoría y grado se recuerdan por referencia, así que la próxima vez que importes no las repites.
+      Las fotos se reducen a 900 px de ancho y se guardan como <span class="mono">fotos/REFERENCIA.jpg</span>, <span class="mono">-2.jpg</span>, <span class="mono">-3.jpg</span>…
+      Tus ediciones y las fotos añadidas se recuerdan por referencia en este ordenador, así que la próxima vez que importes no las repites.
     </p>
   </div>
 
@@ -224,6 +267,8 @@ footer{border-top:1px solid var(--linea);padding-block:2rem;margin-top:3rem;
   <div class="wrap">Panel Web · funciona sin conexión una vez cargada la página</div>
 </footer>
 
+<div id="modales"></div>
+
 <script>
 /* ----- CATEGORÍAS: se escriben tal cual saldrán en los filtros de la web.
    Si añades una nueva, aparecerá sola como filtro. ----- */
@@ -231,22 +276,62 @@ const CATS = { "Muebles":"Muebles", "Jardín":"Jardín", "Juguetes":"Juguetes" }
 
 /* Adivina la categoría por las palabras de la descripción. Solo es una sugerencia. */
 const PISTAS = {
-  "Muebles":["silla","mesa","sofa","sofá","sillon","sillón","taburete","banco","escritorio","estanteria","estantería","armario","cajonera","comoda","cómoda","cama","mueble","zapatero","recibidor","oficina","auxiliar","carrito","nido"],
-  "Jardín":["jardin","jardín","terraza","sombrilla","tumbona","pergola","pérgola","toldo","barbacoa","caseta","cobertizo","piscina","cesped","césped","porche","exterior","huerto","maceta","riego","hamaca","parasol"],
-  "Juguetes":["juguete","cocinita","niño","nino","infantil","bebe","bebé","columpio","tobogan","tobogán","casita","coche electrico","coche eléctrico","patinete","triciclo","bici infantil","peluche","puzzle"]
+  "Juguetes":["juguete","cocinita","niño","nino","niña","infantil","bebe","bebé","columpio","tobogan","tobogán","casita","coche electrico","coche eléctrico","patinete","triciclo","bici infantil","peluche","puzzle","canasta","pizarra","caballete","gym","moto electrica","moto eléctrica","correpasillos","andador","balancin","balancín","arenero","cama elastica","cama elástica","quad"],
+  "Jardín":["jardin","jardín","terraza","sombrilla","tumbona","pergola","pérgola","toldo","barbacoa","caseta","cobertizo","piscina","cesped","césped","porche","exterior","huerto","maceta","riego","hamaca","parasol","invernadero","gallinero","conejera","perrera","valla","brasero","leñero"],
+  "Muebles":["silla","mesa","sofa","sofá","sillon","sillón","taburete","banco","escritorio","estanteria","estantería","armario","cajonera","comoda","cómoda","cama","mueble","zapatero","recibidor","oficina","auxiliar","carrito","nido","espejo","lavabo","aparador","vitrina","perchero"]
 };
 
 const GRADOS = ["A","B","C"];
 const ESTADOS_PUBLICABLES = ["disponible"];
 const MEMORIA = "abuelo-panel-web";
+const ANCHO_FOTO = 900;
 
 let filas = [];        // datos de trabajo
 let verTodos = false;
+let galerias = {};     // ref -> [dataUrl, ...]  (se guarda en IndexedDB)
 
 const $ = s => document.querySelector(s);
 const eur = n => Number(n||0).toLocaleString('es-ES',{maximumFractionDigits:0});
+const esc = s => String(s ?? "").replace(/"/g,'&quot;').replace(/</g,'&lt;');
 
-/* ---------- memoria de ediciones ---------- */
+/* Limpia la referencia para que sirva de nombre de archivo y de URL */
+const slug = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+                    .replace(/[^A-Za-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"") || "sin-ref";
+
+/* ============================================================
+   ALMACÉN DE FOTOS (IndexedDB: las imágenes no caben en localStorage)
+   ============================================================ */
+let _db = null;
+function abrirDB(){
+  return new Promise(res => {
+    const req = indexedDB.open("abuelo-panel-web-fotos", 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("galerias")) db.createObjectStore("galerias");
+    };
+    req.onsuccess = e => { _db = e.target.result; res(true); };
+    req.onerror = () => res(false);
+  });
+}
+function dbLeer(clave){
+  return new Promise(res => {
+    if (!_db) return res(null);
+    const t = _db.transaction("galerias","readonly").objectStore("galerias").get(clave);
+    t.onsuccess = () => res(t.result ?? null);
+    t.onerror = () => res(null);
+  });
+}
+function dbEscribir(clave, valor){
+  return new Promise(res => {
+    if (!_db) return res(false);
+    const t = _db.transaction("galerias","readwrite").objectStore("galerias").put(valor, clave);
+    t.onsuccess = () => res(true);
+    t.onerror = () => res(false);
+  });
+}
+const guardarGalerias = () => dbEscribir("todas", galerias);
+
+/* ---------- memoria de ediciones de texto ---------- */
 function leerMemoria(){ try{ return JSON.parse(localStorage.getItem(MEMORIA)||"{}"); }catch{ return {}; } }
 function guardarMemoria(){
   const m = {};
@@ -260,6 +345,14 @@ function adivinarCat(texto){
     if (palabras.some(p => t.includes(p))) return cat;
   return "Muebles";
 }
+
+/* Fotos de un producto: la galería editada manda; si no la hay, la del panel */
+function fotosDe(f){
+  if (galerias[f.ref] && galerias[f.ref].length) return galerias[f.ref];
+  return f.foto ? [f.foto] : [];
+}
+/* Nombre de archivo de la foto n (0 = principal) */
+function nombreFoto(ref, i){ return `fotos/${slug(ref)}${i ? '-'+(i+1) : ''}.jpg`; }
 
 /* ---------- carga del archivo ---------- */
 const soltar = $('#soltar'), input = $('#archivo');
@@ -279,6 +372,7 @@ function leerArchivo(file){
     catch { return alert("Ese archivo no es un JSON válido."); }
     const items = Array.isArray(datos) ? datos : datos.items;
     if (!Array.isArray(items)) return alert("No encuentro la lista de productos. ¿Es el archivo que exporta Panel de Ventas?");
+    if (!items.some(i => i.referencia)) return alert("Este archivo no tiene el campo 'referencia'. Suelta el mi-stock-….json que exporta Panel de Ventas, no el productos.json de la web.");
     prepararFilas(items);
   };
   lector.readAsText(file);
@@ -316,10 +410,15 @@ function pintar(){
   cuerpo.innerHTML = lista.map(f => {
     const i = filas.indexOf(f);
     const dto = f.pTienda > 0 ? Math.round((1 - f.precio / f.pTienda) * 100) : 0;
+    const fotos = fotosDe(f);
+    const celda = fotos.length
+      ? `<img src="${fotos[0]}" alt="">
+         <span class="contador ${fotos.length===1?'una':''}">${fotos.length}</span>`
+      : `<div class="vacia">+</div>`;
     return `<tr class="${f.publicar ? '' : 'fuera'}" data-i="${i}">
       <td><input type="checkbox" data-campo="publicar" ${f.publicar ? 'checked' : ''}></td>
-      <td>${f.foto ? `<img src="${f.foto}" alt="">` : `<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`}</td>
-      <td class="ref">${f.ref}${f.palet ? `<br><span style="color:var(--ink-soft)">${f.palet}</span>` : ''}</td>
+      <td><button class="celda-fotos" data-fotos="${i}" title="Gestionar fotos">${celda}</button></td>
+      <td class="ref">${esc(f.ref)}${f.palet ? `<br><span style="color:var(--ink-soft)">${esc(f.palet)}</span>` : ''}</td>
       <td style="min-width:190px"><input type="text" data-campo="titulo" value="${esc(f.titulo)}"></td>
       <td style="min-width:230px"><input type="text" data-campo="desc" value="${esc(f.desc)}"></td>
       <td><select data-campo="cat">${Object.entries(CATS).map(([k,v]) =>
@@ -329,14 +428,13 @@ function pintar(){
       <td><input type="number" data-campo="pTienda" value="${f.pTienda}" min="0" step="1"></td>
       <td><input type="number" data-campo="precio" value="${f.precio}" min="0" step="1"></td>
       <td class="dto">${dto > 0 ? '−' + dto + '%' : '—'}</td>
-      <td><span class="estado ${ESTADOS_PUBLICABLES.includes(f.estado)?'ok':''}">${f.estado}</span></td>
+      <td><span class="estado ${ESTADOS_PUBLICABLES.includes(f.estado)?'ok':''}">${esc(f.estado)}</span></td>
     </tr>`;
   }).join('');
   const n = filas.filter(f => f.publicar).length;
-  $('#resumen').textContent = `${n} de ${filas.length} irán a la web`;
+  const nf = filas.filter(f => f.publicar).reduce((s,f) => s + fotosDe(f).length, 0);
+  $('#resumen').textContent = `${n} de ${filas.length} irán a la web · ${nf} fotos`;
 }
-
-const esc = s => String(s).replace(/"/g,'&quot;').replace(/</g,'&lt;');
 
 $('#cuerpo').addEventListener('input', e => {
   const campo = e.target.dataset.campo; if (!campo) return;
@@ -347,14 +445,114 @@ $('#cuerpo').addEventListener('input', e => {
   if (['publicar','pTienda','precio'].includes(campo)) pintar();
 });
 
+$('#cuerpo').addEventListener('click', e => {
+  const b = e.target.closest('[data-fotos]');
+  if (b) abrirGaleria(+b.dataset.fotos);
+});
+
 $('#btn-todos').addEventListener('click', e => {
   verTodos = !verTodos;
   e.target.textContent = verTodos ? 'Ver solo los publicables' : 'Ver también los no disponibles';
   pintar();
 });
 
+/* ============================================================
+   GESTOR DE GALERÍA
+   ============================================================ */
+function abrirGaleria(i){
+  const f = filas[i];
+  const cont = $('#modales');
+
+  const dibujar = () => {
+    const fotos = fotosDe(f);
+    cont.innerHTML = `<div class="velo" id="velo"><div class="modal">
+      <div class="modal-cab">
+        <div>
+          <h2>${esc(f.titulo || 'Sin título')}</h2>
+          <p class="ref">${esc(f.ref)} · ${fotos.length} foto${fotos.length===1?'':'s'}</p>
+        </div>
+        <button class="cerrar" id="cerrar">✕</button>
+      </div>
+
+      ${fotos.length ? `<div class="galeria">${fotos.map((src,n) => `
+        <div class="gitem ${n===0?'principal':''}">
+          ${n===0 ? `<span class="marca">Principal</span>` : ''}
+          <img src="${src}" alt="">
+          <div class="barra">
+            ${n>0 ? `<button data-principal="${n}" title="Ponerla la primera">★ Principal</button>` : ''}
+            ${n>1 ? `<button data-subir="${n}" title="Moverla una posición antes">←</button>` : ''}
+            <button class="quitar" data-quitar="${n}" title="Quitar esta foto">✕</button>
+          </div>
+        </div>`).join('')}</div>` :
+        `<p class="aviso" style="margin-top:0">Este producto todavía no tiene ninguna foto.</p>`}
+
+      <label class="soltar-fotos" id="soltar-fotos">
+        <b>Añadir fotos</b>
+        <span>Arrástralas aquí o haz clic para buscarlas. Puedes soltar varias a la vez.</span>
+        <input type="file" id="input-fotos" accept="image/*" multiple>
+      </label>
+
+      <p class="aviso">
+        La primera es la que sale en el catálogo; las demás aparecen como galería dentro de la ficha.
+        Se guardan en este ordenador hasta que publiques.
+      </p>
+    </div></div>`;
+
+    $('#velo').addEventListener('click', e => { if (e.target.id === 'velo') cerrar(); });
+    $('#cerrar').addEventListener('click', cerrar);
+
+    cont.querySelectorAll('[data-principal]').forEach(b => b.addEventListener('click', () => {
+      const n = +b.dataset.principal, g = fotosDe(f).slice();
+      g.unshift(g.splice(n,1)[0]);
+      galerias[f.ref] = g; guardarGalerias(); dibujar(); pintar();
+    }));
+    cont.querySelectorAll('[data-subir]').forEach(b => b.addEventListener('click', () => {
+      const n = +b.dataset.subir, g = fotosDe(f).slice();
+      [g[n-1], g[n]] = [g[n], g[n-1]];
+      galerias[f.ref] = g; guardarGalerias(); dibujar(); pintar();
+    }));
+    cont.querySelectorAll('[data-quitar]').forEach(b => b.addEventListener('click', () => {
+      const n = +b.dataset.quitar, g = fotosDe(f).slice();
+      g.splice(n,1);
+      galerias[f.ref] = g; guardarGalerias(); dibujar(); pintar();
+    }));
+
+    const caja = $('#soltar-fotos'), inp = $('#input-fotos');
+    ['dragenter','dragover'].forEach(ev => caja.addEventListener(ev, e => {
+      e.preventDefault(); caja.classList.add('activa'); }));
+    ['dragleave','drop'].forEach(ev => caja.addEventListener(ev, e => {
+      e.preventDefault(); caja.classList.remove('activa'); }));
+    caja.addEventListener('drop', e => añadirFotos(f, [...e.dataTransfer.files], dibujar));
+    inp.addEventListener('change', e => añadirFotos(f, [...e.target.files], dibujar));
+  };
+
+  const cerrar = () => { cont.innerHTML = ''; };
+  dibujar();
+}
+
+async function añadirFotos(f, archivos, redibujar){
+  const imgs = archivos.filter(a => a.type.startsWith('image/'));
+  if (!imgs.length) return;
+  const g = fotosDe(f).slice();
+  for (const a of imgs){
+    const dataUrl = await leerComoDataUrl(a);
+    const reducida = await reducirADataUrl(dataUrl);
+    if (reducida) g.push(reducida);
+  }
+  galerias[f.ref] = g;
+  await guardarGalerias();
+  redibujar(); pintar();
+}
+
+const leerComoDataUrl = file => new Promise(res => {
+  const l = new FileReader();
+  l.onload = () => res(String(l.result));
+  l.onerror = () => res(null);
+  l.readAsDataURL(file);
+});
+
 /* ---------- reducir foto ---------- */
-function reducir(dataUrl, ancho = 900, calidad = .72){
+function reducir(dataUrl, ancho = ANCHO_FOTO, calidad = .72){
   return new Promise(res => {
     if (!dataUrl) return res(null);
     const img = new Image();
@@ -370,6 +568,37 @@ function reducir(dataUrl, ancho = 900, calidad = .72){
     img.src = dataUrl;
   });
 }
+async function reducirADataUrl(dataUrl){
+  const blob = await reducir(dataUrl);
+  if (!blob) return null;
+  return new Promise(res => {
+    const l = new FileReader();
+    l.onload = () => res(String(l.result));
+    l.onerror = () => res(null);
+    l.readAsDataURL(blob);
+  });
+}
+
+/* ---------- catálogo de salida ---------- */
+function construirCatalogo(){
+  return filas.filter(f => f.publicar).map(f => {
+    const fotos = fotosDe(f);
+    const rutas = fotos.map((_,n) => nombreFoto(f.ref, n));
+    return {
+      ref: f.ref,
+      nombre: f.titulo,
+      cat: f.cat,
+      estado: f.grado,
+      tienda: f.pTienda,
+      precio: f.precio,
+      detalle: f.desc,
+      peso: f.peso,
+      medidas: f.medidas,
+      img: rutas[0] || "",
+      imgs: rutas
+    };
+  });
+}
 
 /* ---------- descargas ---------- */
 function bajar(blob, nombre){
@@ -379,33 +608,26 @@ function bajar(blob, nombre){
 }
 
 $('#btn-json').addEventListener('click', () => {
-  const salida = filas.filter(f => f.publicar).map(f => ({
-    ref: f.ref,
-    nombre: f.titulo,
-    cat: f.cat,
-    estado: f.grado,
-    tienda: f.pTienda,
-    precio: f.precio,
-    detalle: f.desc,
-    peso: f.peso,
-    medidas: f.medidas,
-    img: f.foto ? `fotos/${f.ref}.jpg` : ""
-  }));
+  const salida = construirCatalogo();
   if (!salida.length) return alert("No hay ningún producto marcado para la web.");
   bajar(new Blob([JSON.stringify(salida, null, 2)], {type:'application/json'}), 'productos.json');
   $('#log').textContent = `productos.json · ${salida.length} artículos`;
 });
 
 $('#btn-fotos').addEventListener('click', async () => {
-  const conFoto = filas.filter(f => f.publicar && f.foto);
-  if (!conFoto.length) return alert("Ninguno de los productos marcados tiene foto.");
+  const pub = filas.filter(f => f.publicar);
+  const total = pub.reduce((s,f) => s + fotosDe(f).length, 0);
+  if (!total) return alert("Ninguno de los productos marcados tiene foto.");
   const btn = $('#btn-fotos'); btn.disabled = true; btn.textContent = 'Preparando…';
   const zip = new JSZip(); const carpeta = zip.folder('fotos');
   let hechas = 0;
-  for (const f of conFoto){
-    const blob = await reducir(f.foto);
-    if (blob) carpeta.file(`${f.ref}.jpg`, blob);
-    hechas++; btn.textContent = `Preparando… ${hechas}/${conFoto.length}`;
+  for (const f of pub){
+    const fotos = fotosDe(f);
+    for (let n = 0; n < fotos.length; n++){
+      const blob = await reducir(fotos[n]);
+      if (blob) carpeta.file(nombreFoto(f.ref, n).replace('fotos/',''), blob);
+      hechas++; btn.textContent = `Preparando… ${hechas}/${total}`;
+    }
   }
   const zipBlob = await zip.generateAsync({type:'blob'});
   bajar(zipBlob, 'fotos.zip');
@@ -471,7 +693,6 @@ const aBase64 = blob => new Promise((res, rej) => {
 
 $('#btn-publicar').addEventListener('click', async () => {
   const btn = $('#btn-publicar');
-  const c = leerCfg();
   const repo = $('#gh-repo').value.trim(), token = $('#gh-token').value.trim();
   if (!repo || !token) return alert("Falta el repositorio o el token. Rellénalos y pulsa Guardar configuración.");
   if (!/^[^/]+\/[^/]+$/.test(repo)) return alert("El repositorio se escribe así: tuusuario/nombre-del-repo");
@@ -500,31 +721,33 @@ $('#btn-publicar').addEventListener('click', async () => {
     const arbolNuevo = [];
 
     // 1) catálogo
-    const catalogo = publicables.map(f => ({
-      ref: f.ref, nombre: f.titulo, cat: f.cat, estado: f.grado,
-      tienda: f.pTienda, precio: f.precio, detalle: f.desc,
-      peso: f.peso, medidas: f.medidas,
-      img: f.foto ? `fotos/${f.ref}.jpg` : ""
-    }));
+    const catalogo = construirCatalogo();
     const blobJson = await gh('/git/blobs', {method:'POST', body: JSON.stringify({
       content: btoa(unescape(encodeURIComponent(JSON.stringify(catalogo, null, 2)))),
       encoding: 'base64'
     })});
     arbolNuevo.push({path:'productos.json', mode:'100644', type:'blob', sha: blobJson.sha});
-    anota(`Catálogo preparado: ${catalogo.length} artículos.`,'ok');
+    const totalFotos = catalogo.reduce((s,p) => s + p.imgs.length, 0);
+    anota(`Catálogo preparado: ${catalogo.length} artículos, ${totalFotos} fotos.`,'ok');
 
     // 2) fotos que faltan
-    const conFoto = publicables.filter(f => f.foto && !yaEstan.has(`fotos/${f.ref}.jpg`));
-    if (!conFoto.length) anota('Ninguna foto nueva que subir.');
+    const pendientes = [];
+    for (const f of publicables){
+      fotosDe(f).forEach((src, n) => {
+        const ruta = nombreFoto(f.ref, n);
+        if (!yaEstan.has(ruta)) pendientes.push({ruta, src});
+      });
+    }
+    if (!pendientes.length) anota('Ninguna foto nueva que subir.');
     let n = 0;
-    for (const f of conFoto){
-      const blob = await reducir(f.foto);
+    for (const p of pendientes){
+      const blob = await reducir(p.src);
       if (!blob) continue;
       const subida = await gh('/git/blobs', {method:'POST', body: JSON.stringify({
         content: await aBase64(blob), encoding:'base64'
       })});
-      arbolNuevo.push({path:`fotos/${f.ref}.jpg`, mode:'100644', type:'blob', sha: subida.sha});
-      n++; btn.textContent = `Subiendo fotos… ${n}/${conFoto.length}`;
+      arbolNuevo.push({path:p.ruta, mode:'100644', type:'blob', sha: subida.sha});
+      n++; btn.textContent = `Subiendo fotos… ${n}/${pendientes.length}`;
     }
     if (n) anota(`${n} fotos nuevas subidas.`,'ok');
 
@@ -554,6 +777,11 @@ $('#btn-publicar').addEventListener('click', async () => {
   }
 });
 
+/* ---------- arranque ---------- */
+(async () => {
+  await abrirDB();
+  galerias = (await dbLeer("todas")) || {};
+})();
 </script>
 </body>
 </html>
