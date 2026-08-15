@@ -1,1535 +1,1996 @@
-{
- "app": "mi-stock",
- "fecha": "2026-08-15T06:36:53.438Z",
- "items": [
-  {
-   "ref": "D06-058bk",
-   "nombre": "Valla seguridad",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 50.0,
-   "precio": 28.0,
-   "img": "fotos/D06-058bk.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "A91-099VT",
-   "nombre": "Bara gym niños",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 125.0,
-   "precio": 75.0,
-   "img": "fotos/A91-099VT.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D51-335V00CG",
-   "nombre": "Artículo ref. D51-335V00CG",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 0,
-   "precio": 0,
-   "img": "fotos/D51-335V00CG.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "331-042V00YL",
-   "nombre": "Tobogán",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 58.0,
-   "precio": 35.0,
-   "img": "fotos/331-042V00YL.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "921-622v00wt",
-   "nombre": "Silla escritorio",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 58.0,
-   "precio": 35.0,
-   "img": "fotos/921-622v00wt.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "3b0-011v80pk",
-   "nombre": "Pizarra caballete",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 48.0,
-   "precio": 28.0,
-   "img": "fotos/3b0-011v80pk.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "341-043",
-   "nombre": "Canasta niños colores",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 50.0,
-   "precio": 28.0,
-   "img": "fotos/341-043.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "834-366",
-   "nombre": "Espejo mueble lavabo",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 75.0,
-   "precio": 45.0,
-   "img": "fotos/834-366.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "A90-076rd",
-   "nombre": "Step",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 22.0,
-   "precio": 10.0,
-   "img": "fotos/A90-076rd.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "83A-032V00LG",
-   "nombre": "Pack 2 sillas",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 0,
-   "precio": 0,
-   "img": "fotos/83A-032V00LG.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D31-050v00lg",
-   "nombre": "Arenero",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 59.0,
-   "precio": 35.0,
-   "img": "fotos/D31-050v00lg.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D06-283v01nd",
-   "nombre": "Rampa mascotas",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 74.0,
-   "precio": 35.0,
-   "img": "fotos/D06-283v01nd.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D04-216",
-   "nombre": "Tumbona",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 18.0,
-   "precio": 10.0,
-   "img": "fotos/D04-216.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D04-216",
-   "nombre": "Tumbona perros",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 18.0,
-   "precio": 10.0,
-   "img": "fotos/D04-216.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-221",
-   "nombre": "Joyero pie blanco espejo luces",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 100.0,
-   "precio": 60.0,
-   "img": "fotos/831-221.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "801-203",
-   "nombre": "Carro cocina",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 150.0,
-   "precio": 90.0,
-   "img": "fotos/801-203.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "370-064bk",
-   "nombre": "Moto bmw",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 62.0,
-   "precio": 35.0,
-   "img": "fotos/370-064bk.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D51-024",
-   "nombre": "Jaula roedores",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 48.0,
-   "precio": 30.0,
-   "img": "fotos/D51-024.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "832-393v80rb",
-   "nombre": "Espejo joyero",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 123.0,
-   "precio": 75.0,
-   "img": "fotos/832-393v80rb.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "83B-438V00GY",
-   "nombre": "Mueble tv",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 73.0,
-   "precio": 45.0,
-   "img": "fotos/83B-438V00GY.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "712-070V00LB",
-   "nombre": "Taburete ducha",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 39.0,
-   "precio": 25.0,
-   "img": "fotos/712-070V00LB.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "834-372",
-   "nombre": "Mueble baño sinfonier blanco",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 73.0,
-   "precio": 35.0,
-   "img": "fotos/834-372.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "820-029bn",
-   "nombre": "Cubreradiador  lamas",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 59.0,
-   "precio": 35.0,
-   "img": "fotos/820-029bn.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "820-285WT",
-   "nombre": "Cubre radiador barras",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 53.0,
-   "precio": 30.0,
-   "img": "fotos/820-285WT.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "850-323v00nd",
-   "nombre": "Mueble baño",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 59.0,
-   "precio": 35.0,
-   "img": "fotos/850-323v00nd.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "850-497v00wt",
-   "nombre": "Cubreradiador",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 56.0,
-   "precio": 30.0,
-   "img": "fotos/850-497v00wt.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "834-456BK",
-   "nombre": "Mueble baño estrecho",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 27.0,
-   "precio": 18.0,
-   "img": "fotos/834-456BK.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "836-221bk",
-   "nombre": "Escritorio l negro",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 70.0,
-   "precio": 40.0,
-   "img": "fotos/836-221bk.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "920-021v01wt",
-   "nombre": "Escritorio",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 100.0,
-   "precio": 70.0,
-   "img": "fotos/920-021v01wt.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "839-835v00bg",
-   "nombre": "Sofá cama 2 pl",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 212.0,
-   "precio": 165.0,
-   "img": "fotos/839-835v00bg.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "850-211v00cw",
-   "nombre": "Armario tela",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 32.0,
-   "precio": 20.0,
-   "img": "fotos/850-211v00cw.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "845-581",
-   "nombre": "Macetero madera",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 72.0,
-   "precio": 45.0,
-   "img": "fotos/845-581.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "801-481v00wt",
-   "nombre": "Pack mesitas noche flotantes",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 53.0,
-   "precio": 35.0,
-   "img": "fotos/801-481v00wt.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "83D-087V01ND",
-   "nombre": "Mesita noche comodín",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 49.0,
-   "precio": 32.0,
-   "img": "fotos/83D-087V01ND.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "837-366V00ND",
-   "nombre": "Zapatero bambu",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 109.0,
-   "precio": 65.0,
-   "img": "fotos/837-366V00ND.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "ID1783732602932",
-   "nombre": "Armario cocina gris",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 92.0,
-   "precio": 55.0,
-   "img": "fotos/ID1783732602932.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "A90-263gy",
-   "nombre": "Maquina steps gris",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 80.0,
-   "precio": 45.0,
-   "img": "fotos/A90-263gy.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "845-011",
-   "nombre": "Invernadero verde",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 116.0,
-   "precio": 75.0,
-   "img": "fotos/845-011.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "AA1-056BK",
-   "nombre": "Patinete",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 0.94,
-   "precio": 50.0,
-   "img": "fotos/AA1-056BK.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "A70-064v00mx",
-   "nombre": "Futbolín 6 en 1",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 180.0,
-   "precio": 95.0,
-   "img": "fotos/A70-064v00mx.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "834-467",
-   "nombre": "Mueble baño bambú",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 59.0,
-   "precio": 35.0,
-   "img": "fotos/834-467.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "820-405v02ak",
-   "nombre": "Cubreradiador",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 52.0,
-   "precio": 30.0,
-   "img": "fotos/820-405v02ak.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "371-050v00bu",
-   "nombre": "Patinete",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 50.0,
-   "precio": 28.0,
-   "img": "fotos/371-050v00bu.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "924-034wt",
-   "nombre": "Archivador impresora",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 84.0,
-   "precio": 45.0,
-   "img": "fotos/924-034wt.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-882v90sr",
-   "nombre": "Espejo pie led",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 95.0,
-   "precio": 55.0,
-   "img": "fotos/831-882v90sr.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "801-102wt",
-   "nombre": "Espejo joyero",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 85.0,
-   "precio": 50.0,
-   "img": "fotos/801-102wt.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "431-087v00mx",
-   "nombre": "Alfombra juegos",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 29.0,
-   "precio": 18.0,
-   "img": "fotos/431-087v00mx.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "84h-127v00cg",
-   "nombre": "Carro playa",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 90.0,
-   "precio": 54.0,
-   "img": "fotos/84h-127v00cg.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "341-043",
-   "nombre": "Canasta niños",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 55.0,
-   "precio": 28.0,
-   "img": "fotos/341-043.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "801-121v01wt",
-   "nombre": "Carro cocina",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 62.0,
-   "precio": 35.0,
-   "img": "fotos/801-121v01wt.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D06-096",
-   "nombre": "Valla perro",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 53.0,
-   "precio": 28.0,
-   "img": "fotos/D06-096.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "83A-112V80WT",
-   "nombre": "Mesa libro blanca",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 100.0,
-   "precio": 64.0,
-   "img": "fotos/83A-112V80WT.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "850-363V00ND",
-   "nombre": "Galan de noche",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 46.0,
-   "precio": 20.0,
-   "img": "fotos/850-363V00ND.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "a90-263bu",
-   "nombre": "Maquina steps",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 0.72,
-   "precio": 35.0,
-   "img": "fotos/a90-263bu.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "801-183",
-   "nombre": "Carro cocina",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 76.0,
-   "precio": 45.0,
-   "img": "fotos/801-183.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "834-729V00CW",
-   "nombre": "Mueble baño pie lavabo",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 63.0,
-   "precio": 35.0,
-   "img": "fotos/834-729V00CW.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "316-007v00pk",
-   "nombre": "Tocador rosa blanco",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 59.0,
-   "precio": 30.0,
-   "img": "fotos/316-007v00pk.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "834-448wt",
-   "nombre": "Vitrina baño blanco",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 105.0,
-   "precio": 65.0,
-   "img": "fotos/834-448wt.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "331-042v00yl",
-   "nombre": "Tobogán niños",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 0,
-   "precio": 0,
-   "img": "fotos/331-042v00yl.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "370-095rd",
-   "nombre": "Motocros roja",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 41.0,
-   "precio": 20.0,
-   "img": "fotos/370-095rd.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "Aa1-077bk",
-   "nombre": "Patinete",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 104.0,
-   "precio": 55.0,
-   "img": "fotos/Aa1-077bk.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D06-088v00lg",
-   "nombre": "Barrera",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 80.0,
-   "precio": 40.0,
-   "img": "fotos/D06-088v00lg.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D30-867V00CG",
-   "nombre": "Árbol gatos",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 82.0,
-   "precio": 48.0,
-   "img": "fotos/D30-867V00CG.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D30-938V00GY",
-   "nombre": "Árbol gastos",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 44.0,
-   "precio": 30.0,
-   "img": "fotos/D30-938V00GY.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "370-298V90RD",
-   "nombre": "Moto honda croos",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 69.0,
-   "precio": 35.0,
-   "img": "fotos/370-298V90RD.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D30-016",
-   "nombre": "Farola solar",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 100.0,
-   "precio": 65.0,
-   "img": "fotos/D30-016.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D06-153v00bk",
-   "nombre": "Rampa mascotas",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 46.0,
-   "precio": 28.0,
-   "img": "fotos/D06-153v00bk.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "83D-014V00BG",
-   "nombre": "Espejo joyero ruedas",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 122.0,
-   "precio": 55.0,
-   "img": "fotos/83D-014V00BG.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "851-073V00GY",
-   "nombre": "Cubo basura reciclaje",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 78.0,
-   "precio": 35.0,
-   "img": "fotos/851-073V00GY.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "720-028V00Y",
-   "nombre": "Cubo fregar amarillo",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 58.0,
-   "precio": 35.0,
-   "img": "fotos/720-028V00Y.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "720-002V00BK",
-   "nombre": "Cubo fregar negro",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 39.0,
-   "precio": 25.0,
-   "img": "fotos/720-002V00BK.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "03-0053",
-   "nombre": "Cubo basura inox",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 53.0,
-   "precio": 32.0,
-   "img": "fotos/03-0053.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-338V00",
-   "nombre": "Mesitas  colgantes",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 56.0,
-   "precio": 30.0,
-   "img": "fotos/831-338V00.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-630V00WT",
-   "nombre": "Mesitas flotantes",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 57.0,
-   "precio": 35.0,
-   "img": "fotos/831-630V00WT.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "820-284WT",
-   "nombre": "Cubreradiador",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 68.0,
-   "precio": 42.0,
-   "img": "fotos/820-284WT.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-535",
-   "nombre": "Mesita dorada y blanca chic",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 60.0,
-   "precio": 38.0,
-   "img": "fotos/831-535.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "845-144V09WT",
-   "nombre": "Invernadero rectangular",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 38.0,
-   "precio": 18.0,
-   "img": "fotos/845-144V09WT.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-393v80rb",
-   "nombre": "Joyero espejo pie marrón",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 124.0,
-   "precio": 70.0,
-   "img": "fotos/831-393v80rb.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "347-025V00MX",
-   "nombre": "Vigas equilibrio",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 34.0,
-   "precio": 20.0,
-   "img": "fotos/347-025V00MX.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "331-071V00ND",
-   "nombre": "Tabla equilibrio",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 44.0,
-   "precio": 25.0,
-   "img": "fotos/331-071V00ND.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "83D-014V00BG",
-   "nombre": "Espejo joyero",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 105.0,
-   "precio": 64.0,
-   "img": "fotos/83D-014V00BG.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "84B-381BK",
-   "nombre": "Conjunto silla",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 82.0,
-   "precio": 50.0,
-   "img": "fotos/84B-381BK.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "312-089V00PK",
-   "nombre": "Escritorio silla",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 85.0,
-   "precio": 48.0,
-   "img": "fotos/312-089V00PK.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "AA1-106V90BU",
-   "nombre": "Patinete niños azul",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 98.0,
-   "precio": 55.0,
-   "img": "fotos/AA1-106V90BU.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "370-363V90GY",
-   "nombre": "Coche eléctrico",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 140.0,
-   "precio": 84.0,
-   "img": "fotos/370-363V90GY.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "835-362",
-   "nombre": "Mesa redonda",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 68.0,
-   "precio": 35.0,
-   "img": "fotos/835-362.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "83B-387V01MX",
-   "nombre": "Mesas conjunto",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 59.0,
-   "precio": 25.0,
-   "img": "fotos/83B-387V01MX.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "370-103V90BK",
-   "nombre": "Moto negra y blanca",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 60.0,
-   "precio": 30.0,
-   "img": "fotos/370-103V90BK.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D10-049v01",
-   "nombre": "Jaula pajaro",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 39.0,
-   "precio": 24.0,
-   "img": "fotos/D10-049v01.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "400-020V00YL",
-   "nombre": "Bañera bebe león",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 38.0,
-   "precio": 18.0,
-   "img": "fotos/400-020V00YL.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "844-372v90",
-   "nombre": "Hinchable navidad",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 22.0,
-   "precio": 44.0,
-   "img": "fotos/844-372v90.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-714V00WT",
-   "nombre": "Mesita bohemia",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 59.0,
-   "precio": 25.0,
-   "img": "fotos/831-714V00WT.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "838-471V00CW",
-   "nombre": "Banco baúl",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 70.0,
-   "precio": 37.0,
-   "img": "fotos/838-471V00CW.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "83c-022v00yl",
-   "nombre": "Alfombra",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 27.0,
-   "precio": 15.0,
-   "img": "fotos/83c-022v00yl.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-220V00GY",
-   "nombre": "Espejo joyero pie gris",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 73.0,
-   "precio": 48.0,
-   "img": "fotos/831-220V00GY.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D06-119nd",
-   "nombre": "Barrera mascotas",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 72.0,
-   "precio": 42.0,
-   "img": "fotos/D06-119nd.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "850-283v90sr",
-   "nombre": "Toallero",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 62.0,
-   "precio": 82.0,
-   "img": "fotos/850-283v90sr.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "820-496V00WT",
-   "nombre": "Cubreradiador",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 33.0,
-   "precio": 67.0,
-   "img": "fotos/820-496V00WT.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "830-824v80gb",
-   "nombre": "Espejo rectangular dorado",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 44.0,
-   "precio": 57.0,
-   "img": "fotos/830-824v80gb.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "-422V90WT",
-   "nombre": "Moto eléctrica niños",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 62.0,
-   "precio": 35.0,
-   "img": "fotos/422V90WT.jpg",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "83c-102v00gn",
-   "nombre": "Árbol navidad",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 30588.0,
-   "precio": 1588.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "Aa1-102v01bk",
-   "nombre": "Patinete  negro",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 62.0,
-   "precio": 35.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "851-002",
-   "nombre": "Cubo reciclaje",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 74.0,
-   "precio": 42.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "800-088V90BK",
-   "nombre": "Horno",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 37.0,
-   "precio": 25.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "838-441V00WT",
-   "nombre": "Almacenamiento  caja plegable",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 36.0,
-   "precio": 18.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-294",
-   "nombre": "Mesita nórdica patas",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 43.0,
-   "precio": 20.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-664V00bk",
-   "nombre": "Artículo ref. 831-664V00bk",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 84.0,
-   "precio": 47.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "838-175v00BG",
-   "nombre": "Baúl divan pie cam beif",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 128.0,
-   "precio": 75.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "921-625V90BN",
-   "nombre": "Silla oficina",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 120.0,
-   "precio": 64.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "834-860V00ND",
-   "nombre": "Cajonera",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 77.0,
-   "precio": 35.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "A61-072V00BK",
-   "nombre": "Canasta .",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 83.0,
-   "precio": 45.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "AB0-019V00GN",
-   "nombre": "Trampa jaula",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 60.0,
-   "precio": 35.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D06-068BK",
-   "nombre": "Escalera perros terciopelo marrón",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 39.0,
-   "precio": 20.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "834-570V80WT",
-   "nombre": "Torre baño",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 89.0,
-   "precio": 35.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "831-216V0Z",
-   "nombre": "Artículo ref. 831-216V0Z",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 0,
-   "precio": 0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "B61-012V90WT",
-   "nombre": "Secadora",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 173.0,
-   "precio": 95.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "AA0-057V00RD",
-   "nombre": "Soporte rueda delantera loto",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 68.0,
-   "precio": 35.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "330-106",
-   "nombre": "Cisne balancín",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 0,
-   "precio": 0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "H4-DK009",
-   "nombre": "Artículo ref. H4-DK009",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 0,
-   "precio": 0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "D51-423V02BK",
-   "nombre": "Jaula cobayas",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 0,
-   "precio": 0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "5661-0061",
-   "nombre": "Rodillo bici",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 60.0,
-   "precio": 32.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "B1-0053",
-   "nombre": "Pera boxeo",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 40.0,
-   "precio": 25.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "A70-045",
-   "nombre": "Diana eléctrica",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 47.0,
-   "precio": 25.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "842-414v90bK",
-   "nombre": "Calefactor sombrilla",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 120.0,
-   "precio": 80.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "84b-455bG",
-   "nombre": "Esterilla hamaca blanca",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 38.0,
-   "precio": 20.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "845-775V00GN",
-   "nombre": "Invernadero tubular verde",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 70.0,
-   "precio": 25.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "845-945V00GN",
-   "nombre": "Red entrenamiento",
-   "cat": "Juguetes",
-   "estado": "A",
-   "tienda": 40.0,
-   "precio": 25.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "845-382V03WT",
-   "nombre": "Lona repuesto blanca",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 40.0,
-   "precio": 20.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "84H-276V00OG",
-   "nombre": "Organizador herramientas jardín",
-   "cat": "Jardín",
-   "estado": "A",
-   "tienda": 60.0,
-   "precio": 30.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "A20-036OG",
-   "nombre": "Tienda playa naranja",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 26.0,
-   "precio": 20.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "AB0-018V00SR",
-   "nombre": "Trampa jaula animales",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 46.0,
-   "precio": 30.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "924-025",
-   "nombre": "Estantería almacén naranja bu",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 68.0,
-   "precio": 35.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "460-007",
-   "nombre": "Orinal",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 26.0,
-   "precio": 14.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "821-031V90WT",
-   "nombre": "Humificador",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 108.0,
-   "precio": 60.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "970-071V0WT",
-   "nombre": "Doble escritorio blanco",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 107.0,
-   "precio": 70.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "833-338V80WT",
-   "nombre": "Aparador alto blanco vintage",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 82.0,
-   "precio": 48.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "A70-019V01MK",
-   "nombre": "Futbolín multijuegos",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 107.0,
-   "precio": 65.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "370-288V90BU",
-   "nombre": "Kar eléctrico niños azul",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 140.0,
-   "precio": 90.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
-  },
-  {
-   "ref": "3D0-032V00MX",
-   "nombre": "Espuma rampa piezas",
-   "cat": "Muebles",
-   "estado": "A",
-   "tienda": 120.0,
-   "precio": 80.0,
-   "img": "",
-   "medidas": "",
-   "detalle": ""
+[
+  {
+    "ref": "D06-058bk",
+    "nombre": "Valla seguridad",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 50,
+    "precio": 28,
+    "detalle": "Valla seguridad",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D06-058bk.jpg",
+    "imgs": [
+      "fotos/D06-058bk.jpg",
+      "fotos/D06-058bk-2.jpg",
+      "fotos/D06-058bk-3.jpg"
+    ]
+  },
+  {
+    "ref": "A91-099VT",
+    "nombre": "Bara gym niños",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 125,
+    "precio": 75,
+    "detalle": "Bara gym niños",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/A91-099VT.jpg",
+    "imgs": [
+      "fotos/A91-099VT.jpg"
+    ]
+  },
+  {
+    "ref": "D51-335V00CG",
+    "nombre": "",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 0,
+    "precio": 0,
+    "detalle": "",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D51-335V00CG.jpg",
+    "imgs": [
+      "fotos/D51-335V00CG.jpg"
+    ]
+  },
+  {
+    "ref": "331-042V00YL",
+    "nombre": "Tobogán",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 58,
+    "precio": 35,
+    "detalle": "Tobogán",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/331-042V00YL.jpg",
+    "imgs": [
+      "fotos/331-042V00YL.jpg"
+    ]
+  },
+  {
+    "ref": "921-622v00wt",
+    "nombre": "Silla escritorio",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 58,
+    "precio": 35,
+    "detalle": "Silla escritorio",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/921-622v00wt.jpg",
+    "imgs": [
+      "fotos/921-622v00wt.jpg"
+    ]
+  },
+  {
+    "ref": "3b0-011v80pk",
+    "nombre": "Pizarra caballete",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 48,
+    "precio": 28,
+    "detalle": "Pizarra caballete",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/3b0-011v80pk.jpg",
+    "imgs": [
+      "fotos/3b0-011v80pk.jpg"
+    ]
+  },
+  {
+    "ref": "341-043",
+    "nombre": "Canasta niños colores",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 50,
+    "precio": 28,
+    "detalle": "Canasta niños colores",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/341-043.jpg",
+    "imgs": [
+      "fotos/341-043.jpg"
+    ]
+  },
+  {
+    "ref": "834-366",
+    "nombre": "Espejo mueble lavabo",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 75,
+    "precio": 45,
+    "detalle": "Espejo mueble lavabo",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/834-366.jpg",
+    "imgs": [
+      "fotos/834-366.jpg"
+    ]
+  },
+  {
+    "ref": "A90-076rd",
+    "nombre": "Step",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 22,
+    "precio": 10,
+    "detalle": "Step",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/A90-076rd.jpg",
+    "imgs": [
+      "fotos/A90-076rd.jpg"
+    ]
+  },
+  {
+    "ref": "83A-032V00LG",
+    "nombre": "Pack 2 sillas",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 0,
+    "precio": 0,
+    "detalle": "Pack 2 sillas",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/83A-032V00LG.jpg",
+    "imgs": [
+      "fotos/83A-032V00LG.jpg"
+    ]
+  },
+  {
+    "ref": "D31-050v00lg",
+    "nombre": "Arenero",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 59,
+    "precio": 35,
+    "detalle": "Arenero",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D31-050v00lg.jpg",
+    "imgs": [
+      "fotos/D31-050v00lg.jpg"
+    ]
+  },
+  {
+    "ref": "D06-283v01nd",
+    "nombre": "Rampa mascotas",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 74,
+    "precio": 35,
+    "detalle": "Rampa mascotas",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D06-283v01nd.jpg",
+    "imgs": [
+      "fotos/D06-283v01nd.jpg"
+    ]
+  },
+  {
+    "ref": "D04-216",
+    "nombre": "Tumbona",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 18,
+    "precio": 10,
+    "detalle": "Tumbona",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D04-216.jpg",
+    "imgs": [
+      "fotos/D04-216.jpg"
+    ]
+  },
+  {
+    "ref": "D04-216",
+    "nombre": "Tumbona perros",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 18,
+    "precio": 10,
+    "detalle": "Tumbona perros",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D04-216.jpg",
+    "imgs": [
+      "fotos/D04-216.jpg"
+    ]
+  },
+  {
+    "ref": "831-221",
+    "nombre": "Joyero pie blanco espejo luces",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 100,
+    "precio": 60,
+    "detalle": "Joyero pie blanco espejo luces",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/831-221.jpg",
+    "imgs": [
+      "fotos/831-221.jpg"
+    ]
+  },
+  {
+    "ref": "801-203",
+    "nombre": "Carro cocina",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 150,
+    "precio": 90,
+    "detalle": "Carro cocina",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/801-203.jpg",
+    "imgs": [
+      "fotos/801-203.jpg"
+    ]
+  },
+  {
+    "ref": "370-064bk",
+    "nombre": "Moto bmw",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 62,
+    "precio": 35,
+    "detalle": "Moto bmw",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/370-064bk.jpg",
+    "imgs": [
+      "fotos/370-064bk.jpg"
+    ]
+  },
+  {
+    "ref": "D51-024",
+    "nombre": "Jaula roedores",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 48,
+    "precio": 30,
+    "detalle": "Jaula roedores",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D51-024.jpg",
+    "imgs": [
+      "fotos/D51-024.jpg"
+    ]
+  },
+  {
+    "ref": "832-393v80rb",
+    "nombre": "Espejo joyero",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 123,
+    "precio": 75,
+    "detalle": "Espejo joyero",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/832-393v80rb.jpg",
+    "imgs": [
+      "fotos/832-393v80rb.jpg"
+    ]
+  },
+  {
+    "ref": "83B-438V00GY",
+    "nombre": "Mueble tv",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 73,
+    "precio": 45,
+    "detalle": "Mueble tv",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/83B-438V00GY.jpg",
+    "imgs": [
+      "fotos/83B-438V00GY.jpg"
+    ]
+  },
+  {
+    "ref": "712-070V00LB",
+    "nombre": "Taburete ducha",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 39,
+    "precio": 25,
+    "detalle": "Taburete ducha",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/712-070V00LB.jpg",
+    "imgs": [
+      "fotos/712-070V00LB.jpg"
+    ]
+  },
+  {
+    "ref": "834-372",
+    "nombre": "Mueble baño sinfonier blanco",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 73,
+    "precio": 35,
+    "detalle": "Mueble baño sinfonier blanco",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/834-372.jpg",
+    "imgs": [
+      "fotos/834-372.jpg"
+    ]
+  },
+  {
+    "ref": "820-029bn",
+    "nombre": "Cubreradiador  lamas",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 59,
+    "precio": 35,
+    "detalle": "Cubreradiador  lamas",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/820-029bn.jpg",
+    "imgs": [
+      "fotos/820-029bn.jpg"
+    ]
+  },
+  {
+    "ref": "820-285WT",
+    "nombre": "Cubre radiador barras",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 53,
+    "precio": 30,
+    "detalle": "Cubre radiador barras",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/820-285WT.jpg",
+    "imgs": [
+      "fotos/820-285WT.jpg"
+    ]
+  },
+  {
+    "ref": "850-323v00nd",
+    "nombre": "Mueble baño",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 59,
+    "precio": 35,
+    "detalle": "Mueble baño",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/850-323v00nd.jpg",
+    "imgs": [
+      "fotos/850-323v00nd.jpg"
+    ]
+  },
+  {
+    "ref": "850-497v00wt",
+    "nombre": "Cubreradiador",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 56,
+    "precio": 30,
+    "detalle": "Cubreradiador",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/850-497v00wt.jpg",
+    "imgs": [
+      "fotos/850-497v00wt.jpg"
+    ]
+  },
+  {
+    "ref": "834-456BK",
+    "nombre": "Mueble baño estrecho",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 27,
+    "precio": 18,
+    "detalle": "Mueble baño estrecho",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/834-456BK.jpg",
+    "imgs": [
+      "fotos/834-456BK.jpg"
+    ]
+  },
+  {
+    "ref": "836-221bk",
+    "nombre": "Escritorio l negro",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 70,
+    "precio": 40,
+    "detalle": "Escritorio l negro",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/836-221bk.jpg",
+    "imgs": [
+      "fotos/836-221bk.jpg"
+    ]
+  },
+  {
+    "ref": "920-021v01wt",
+    "nombre": "Escritorio",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 100,
+    "precio": 70,
+    "detalle": "Escritorio",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/920-021v01wt.jpg",
+    "imgs": [
+      "fotos/920-021v01wt.jpg"
+    ]
+  },
+  {
+    "ref": "839-835v00bg",
+    "nombre": "Sofá cama 2 pl",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 212,
+    "precio": 165,
+    "detalle": "Sofá cama 2 pl",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/839-835v00bg.jpg",
+    "imgs": [
+      "fotos/839-835v00bg.jpg"
+    ]
+  },
+  {
+    "ref": "850-211v00cw",
+    "nombre": "Armario tela",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 32,
+    "precio": 20,
+    "detalle": "Armario tela",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/850-211v00cw.jpg",
+    "imgs": [
+      "fotos/850-211v00cw.jpg"
+    ]
+  },
+  {
+    "ref": "845-581",
+    "nombre": "Macetero madera",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 72,
+    "precio": 45,
+    "detalle": "Macetero madera",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/845-581.jpg",
+    "imgs": [
+      "fotos/845-581.jpg"
+    ]
+  },
+  {
+    "ref": "801-481v00wt",
+    "nombre": "Pack mesitas noche flotantes",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 53,
+    "precio": 35,
+    "detalle": "Pack mesitas noche flotantes",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/801-481v00wt.jpg",
+    "imgs": [
+      "fotos/801-481v00wt.jpg"
+    ]
+  },
+  {
+    "ref": "83D-087V01ND",
+    "nombre": "Mesita noche comodín",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 49,
+    "precio": 32,
+    "detalle": "Mesita noche comodín",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/83D-087V01ND.jpg",
+    "imgs": [
+      "fotos/83D-087V01ND.jpg"
+    ]
+  },
+  {
+    "ref": "837-366V00ND",
+    "nombre": "Zapatero bambu",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 109,
+    "precio": 65,
+    "detalle": "Zapatero bambu",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/837-366V00ND.jpg",
+    "imgs": [
+      "fotos/837-366V00ND.jpg"
+    ]
+  },
+  {
+    "ref": "A90-263gy",
+    "nombre": "Maquina steps gris",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 80,
+    "precio": 45,
+    "detalle": "Maquina steps gris",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/A90-263gy.jpg",
+    "imgs": [
+      "fotos/A90-263gy.jpg"
+    ]
+  },
+  {
+    "ref": "845-011",
+    "nombre": "Invernadero verde",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 116,
+    "precio": 75,
+    "detalle": "Invernadero verde",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/845-011.jpg",
+    "imgs": [
+      "fotos/845-011.jpg"
+    ]
+  },
+  {
+    "ref": "AA1-056BK",
+    "nombre": "Patinete",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 0.94,
+    "precio": 50,
+    "detalle": "Patinete",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/AA1-056BK.jpg",
+    "imgs": [
+      "fotos/AA1-056BK.jpg"
+    ]
+  },
+  {
+    "ref": "A70-064v00mx",
+    "nombre": "Futbolín 6 en 1",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 180,
+    "precio": 95,
+    "detalle": "Futbolín 6 en 1",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/A70-064v00mx.jpg",
+    "imgs": [
+      "fotos/A70-064v00mx.jpg"
+    ]
+  },
+  {
+    "ref": "834-467",
+    "nombre": "Mueble baño bambú",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 59,
+    "precio": 35,
+    "detalle": "Mueble baño bambú",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/834-467.jpg",
+    "imgs": [
+      "fotos/834-467.jpg"
+    ]
+  },
+  {
+    "ref": "820-405v02ak",
+    "nombre": "Cubreradiador",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 52,
+    "precio": 30,
+    "detalle": "Cubreradiador",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/820-405v02ak.jpg",
+    "imgs": [
+      "fotos/820-405v02ak.jpg"
+    ]
+  },
+  {
+    "ref": "371-050v00bu",
+    "nombre": "Patinete",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 50,
+    "precio": 28,
+    "detalle": "Patinete",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/371-050v00bu.jpg",
+    "imgs": [
+      "fotos/371-050v00bu.jpg"
+    ]
+  },
+  {
+    "ref": "924-034wt",
+    "nombre": "Archivador impresora",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 84,
+    "precio": 45,
+    "detalle": "Archivador impresora",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/924-034wt.jpg",
+    "imgs": [
+      "fotos/924-034wt.jpg"
+    ]
+  },
+  {
+    "ref": "831-882v90sr",
+    "nombre": "Espejo pie led",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 95,
+    "precio": 55,
+    "detalle": "Espejo pie led",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/831-882v90sr.jpg",
+    "imgs": [
+      "fotos/831-882v90sr.jpg"
+    ]
+  },
+  {
+    "ref": "801-102wt",
+    "nombre": "Espejo joyero",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 85,
+    "precio": 50,
+    "detalle": "Espejo joyero",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/801-102wt.jpg",
+    "imgs": [
+      "fotos/801-102wt.jpg"
+    ]
+  },
+  {
+    "ref": "431-087v00mx",
+    "nombre": "Alfombra juegos",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 29,
+    "precio": 18,
+    "detalle": "Alfombra juegos",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/431-087v00mx.jpg",
+    "imgs": [
+      "fotos/431-087v00mx.jpg"
+    ]
+  },
+  {
+    "ref": "83c-102v00gn",
+    "nombre": "Árbol navidad",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 30588,
+    "precio": 1588,
+    "detalle": "Árbol navidad",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "84h-127v00cg",
+    "nombre": "Carro playa",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 90,
+    "precio": 54,
+    "detalle": "Carro playa",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/84h-127v00cg.jpg",
+    "imgs": [
+      "fotos/84h-127v00cg.jpg"
+    ]
+  },
+  {
+    "ref": "341-043",
+    "nombre": "Canasta niños",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 55,
+    "precio": 28,
+    "detalle": "Canasta niños",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/341-043.jpg",
+    "imgs": [
+      "fotos/341-043.jpg"
+    ]
+  },
+  {
+    "ref": "Aa1-102v01bk",
+    "nombre": "Patinete  negro",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 62,
+    "precio": 35,
+    "detalle": "Patinete  negro",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "801-121v01wt",
+    "nombre": "Carro cocina",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 62,
+    "precio": 35,
+    "detalle": "Carro cocina",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/801-121v01wt.jpg",
+    "imgs": [
+      "fotos/801-121v01wt.jpg"
+    ]
+  },
+  {
+    "ref": "D06-096",
+    "nombre": "Valla perro",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 53,
+    "precio": 28,
+    "detalle": "Valla perro",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D06-096.jpg",
+    "imgs": [
+      "fotos/D06-096.jpg"
+    ]
+  },
+  {
+    "ref": "83A-112V80WT",
+    "nombre": "Mesa libro blanca",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 100,
+    "precio": 64,
+    "detalle": "Mesa libro blanca",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/83A-112V80WT.jpg",
+    "imgs": [
+      "fotos/83A-112V80WT.jpg"
+    ]
+  },
+  {
+    "ref": "850-363V00ND",
+    "nombre": "Galan de noche",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 46,
+    "precio": 20,
+    "detalle": "Galan de noche",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/850-363V00ND.jpg",
+    "imgs": [
+      "fotos/850-363V00ND.jpg"
+    ]
+  },
+  {
+    "ref": "a90-263bu",
+    "nombre": "Maquina steps",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 0.72,
+    "precio": 35,
+    "detalle": "Maquina steps",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/a90-263bu.jpg",
+    "imgs": [
+      "fotos/a90-263bu.jpg"
+    ]
+  },
+  {
+    "ref": "801-183",
+    "nombre": "Carro cocina",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 76,
+    "precio": 45,
+    "detalle": "Carro cocina",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/801-183.jpg",
+    "imgs": [
+      "fotos/801-183.jpg"
+    ]
+  },
+  {
+    "ref": "834-729V00CW",
+    "nombre": "Mueble baño pie lavabo",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 63,
+    "precio": 35,
+    "detalle": "Mueble baño pie lavabo",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/834-729V00CW.jpg",
+    "imgs": [
+      "fotos/834-729V00CW.jpg"
+    ]
+  },
+  {
+    "ref": "316-007v00pk",
+    "nombre": "Tocador rosa blanco",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 59,
+    "precio": 30,
+    "detalle": "Tocador rosa blanco",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/316-007v00pk.jpg",
+    "imgs": [
+      "fotos/316-007v00pk.jpg"
+    ]
+  },
+  {
+    "ref": "834-448wt",
+    "nombre": "Vitrina baño blanco",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 105,
+    "precio": 65,
+    "detalle": "Vitrina baño blanco",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/834-448wt.jpg",
+    "imgs": [
+      "fotos/834-448wt.jpg"
+    ]
+  },
+  {
+    "ref": "331-042v00yl",
+    "nombre": "Tobogán niños",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 0,
+    "precio": 0,
+    "detalle": "Tobogán niños",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/331-042v00yl.jpg",
+    "imgs": [
+      "fotos/331-042v00yl.jpg"
+    ]
+  },
+  {
+    "ref": "370-095rd",
+    "nombre": "Motocros roja",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 41,
+    "precio": 20,
+    "detalle": "Motocros roja",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/370-095rd.jpg",
+    "imgs": [
+      "fotos/370-095rd.jpg"
+    ]
+  },
+  {
+    "ref": "Aa1-077bk",
+    "nombre": "Patinete",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 104,
+    "precio": 55,
+    "detalle": "Patinete",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/Aa1-077bk.jpg",
+    "imgs": [
+      "fotos/Aa1-077bk.jpg"
+    ]
+  },
+  {
+    "ref": "D06-088v00lg",
+    "nombre": "Barrera",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 80,
+    "precio": 40,
+    "detalle": "Barrera",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D06-088v00lg.jpg",
+    "imgs": [
+      "fotos/D06-088v00lg.jpg"
+    ]
+  },
+  {
+    "ref": "D30-867V00CG",
+    "nombre": "Árbol gatos",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 82,
+    "precio": 48,
+    "detalle": "Árbol gatos",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D30-867V00CG.jpg",
+    "imgs": [
+      "fotos/D30-867V00CG.jpg"
+    ]
+  },
+  {
+    "ref": "D30-938V00GY",
+    "nombre": "Árbol gastos",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 44,
+    "precio": 30,
+    "detalle": "Árbol gastos",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D30-938V00GY.jpg",
+    "imgs": [
+      "fotos/D30-938V00GY.jpg"
+    ]
+  },
+  {
+    "ref": "370-298V90RD",
+    "nombre": "Moto honda croos",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 69,
+    "precio": 35,
+    "detalle": "Moto honda croos",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/370-298V90RD.jpg",
+    "imgs": [
+      "fotos/370-298V90RD.jpg"
+    ]
+  },
+  {
+    "ref": "D30-016",
+    "nombre": "Farola solar",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 100,
+    "precio": 65,
+    "detalle": "Farola solar",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D30-016.jpg",
+    "imgs": [
+      "fotos/D30-016.jpg"
+    ]
+  },
+  {
+    "ref": "D06-153v00bk",
+    "nombre": "Rampa mascotas",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 46,
+    "precio": 28,
+    "detalle": "Rampa mascotas",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D06-153v00bk.jpg",
+    "imgs": [
+      "fotos/D06-153v00bk.jpg"
+    ]
+  },
+  {
+    "ref": "83D-014V00BG",
+    "nombre": "Espejo joyero ruedas",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 122,
+    "precio": 55,
+    "detalle": "Espejo joyero ruedas",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/83D-014V00BG.jpg",
+    "imgs": [
+      "fotos/83D-014V00BG.jpg"
+    ]
+  },
+  {
+    "ref": "851-073V00GY",
+    "nombre": "cubo basura reciclaje",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 78,
+    "precio": 35,
+    "detalle": "cubo basura reciclaje",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/851-073V00GY.jpg",
+    "imgs": [
+      "fotos/851-073V00GY.jpg"
+    ]
+  },
+  {
+    "ref": "720-028V00Y",
+    "nombre": "cubo fregar amarillo",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 58,
+    "precio": 35,
+    "detalle": "cubo fregar amarillo",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/720-028V00Y.jpg",
+    "imgs": [
+      "fotos/720-028V00Y.jpg"
+    ]
+  },
+  {
+    "ref": "851-002",
+    "nombre": "cubo reciclaje",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 74,
+    "precio": 42,
+    "detalle": "cubo reciclaje",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "800-088V90BK",
+    "nombre": "horno",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 37,
+    "precio": 25,
+    "detalle": "horno",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "838-441V00WT",
+    "nombre": "almacenamiento  caja plegable",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 36,
+    "precio": 18,
+    "detalle": "almacenamiento  caja plegable",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "720-002V00BK",
+    "nombre": "cubo fregar negro",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 39,
+    "precio": 25,
+    "detalle": "cubo fregar negro",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/720-002V00BK.jpg",
+    "imgs": [
+      "fotos/720-002V00BK.jpg"
+    ]
+  },
+  {
+    "ref": "03-0053",
+    "nombre": "cubo basura inox",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 53,
+    "precio": 32,
+    "detalle": "cubo basura inox",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/03-0053.jpg",
+    "imgs": [
+      "fotos/03-0053.jpg"
+    ]
+  },
+  {
+    "ref": "831-338V00",
+    "nombre": "mesitas  colgantes",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 56,
+    "precio": 30,
+    "detalle": "mesitas  colgantes",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/831-338V00.jpg",
+    "imgs": [
+      "fotos/831-338V00.jpg"
+    ]
+  },
+  {
+    "ref": "831-294",
+    "nombre": "mesita nórdica patas",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 43,
+    "precio": 20,
+    "detalle": "mesita nórdica patas",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "831-630V00WT",
+    "nombre": "mesitas flotantes",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 57,
+    "precio": 35,
+    "detalle": "mesitas flotantes",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/831-630V00WT.jpg",
+    "imgs": [
+      "fotos/831-630V00WT.jpg"
+    ]
+  },
+  {
+    "ref": "820-284WT",
+    "nombre": "cubreradiador",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 68,
+    "precio": 42,
+    "detalle": "cubreradiador",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/820-284WT.jpg",
+    "imgs": [
+      "fotos/820-284WT.jpg"
+    ]
+  },
+  {
+    "ref": "831-535",
+    "nombre": "mesita dorada y blanca chic",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 60,
+    "precio": 38,
+    "detalle": "mesita dorada y blanca chic",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/831-535.jpg",
+    "imgs": [
+      "fotos/831-535.jpg"
+    ]
+  },
+  {
+    "ref": "831-664V00bk",
+    "nombre": "",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 84,
+    "precio": 47,
+    "detalle": "",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "838-175v00BG",
+    "nombre": "baúl divan pie cam beif",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 128,
+    "precio": 75,
+    "detalle": "baúl divan pie cam beif",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "921-625V90BN",
+    "nombre": "silla oficina",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 120,
+    "precio": 64,
+    "detalle": "silla oficina",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "834-860V00ND",
+    "nombre": "cajonera",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 77,
+    "precio": 35,
+    "detalle": "cajonera",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "A61-072V00BK ",
+    "nombre": "canasta .",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 83,
+    "precio": 45,
+    "detalle": "canasta .",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "AB0-019V00GN",
+    "nombre": "trampa jaula",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 60,
+    "precio": 35,
+    "detalle": "trampa jaula",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "D06-068BK ",
+    "nombre": "escalera perros terciopelo marrón",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 39,
+    "precio": 20,
+    "detalle": "escalera perros terciopelo marrón",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "834-570V80WT",
+    "nombre": "torre baño",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 89,
+    "precio": 35,
+    "detalle": "torre baño",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "831-216V0Z ",
+    "nombre": "",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 0,
+    "precio": 0,
+    "detalle": "",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "B61-012V90WT ",
+    "nombre": "secadora",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 173,
+    "precio": 95,
+    "detalle": "secadora",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "AA0-057V00RD",
+    "nombre": "soporte rueda delantera loto",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 68,
+    "precio": 35,
+    "detalle": "soporte rueda delantera loto",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "330-106",
+    "nombre": "cisne balancín",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 0,
+    "precio": 0,
+    "detalle": "cisne balancín",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "H4-DK009",
+    "nombre": "",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 0,
+    "precio": 0,
+    "detalle": "",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "D51-423V02BK",
+    "nombre": "jaula cobayas",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 0,
+    "precio": 0,
+    "detalle": "jaula cobayas",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "5661-0061",
+    "nombre": "Rodillo bici",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 60,
+    "precio": 32,
+    "detalle": "Rodillo bici",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "B1-0053",
+    "nombre": "Pera boxeo",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 40,
+    "precio": 25,
+    "detalle": "Pera boxeo",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "A70-045",
+    "nombre": "Diana eléctrica",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 47,
+    "precio": 25,
+    "detalle": "Diana eléctrica",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "842-414v90bK",
+    "nombre": "Calefactor sombrilla",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 120,
+    "precio": 80,
+    "detalle": "Calefactor sombrilla",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "84b-455bG",
+    "nombre": "Esterilla hamaca blanca",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 38,
+    "precio": 20,
+    "detalle": "Esterilla hamaca blanca",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "845-144V09WT",
+    "nombre": "Invernadero rectangular",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 38,
+    "precio": 18,
+    "detalle": "Invernadero rectangular",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/845-144V09WT.jpg",
+    "imgs": [
+      "fotos/845-144V09WT.jpg"
+    ]
+  },
+  {
+    "ref": "845-775V00GN",
+    "nombre": "Invernadero tubular verde",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 70,
+    "precio": 25,
+    "detalle": "Invernadero tubular verde",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "845-945V00GN",
+    "nombre": "Red entrenamiento",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 40,
+    "precio": 25,
+    "detalle": "Red entrenamiento",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "845-382V03WT",
+    "nombre": "Lona repuesto blanca",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 40,
+    "precio": 20,
+    "detalle": "Lona repuesto blanca",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "84H-276V00OG",
+    "nombre": "Organizador herramientas jardín",
+    "cat": "Jardín",
+    "estado": "B",
+    "tienda": 60,
+    "precio": 30,
+    "detalle": "Organizador herramientas jardín",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "A20-036OG",
+    "nombre": "Tienda playa naranja",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 26,
+    "precio": 20,
+    "detalle": "Tienda playa naranja",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "AB0-018V00SR",
+    "nombre": "Trampa jaula animales",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 46,
+    "precio": 30,
+    "detalle": "Trampa jaula animales",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "924-025",
+    "nombre": "estantería almacén naranja bu",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 68,
+    "precio": 35,
+    "detalle": "estantería almacén naranja bu",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "460-007",
+    "nombre": "orinal",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 26,
+    "precio": 14,
+    "detalle": "orinal",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "821-031V90WT",
+    "nombre": "humificador",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 108,
+    "precio": 60,
+    "detalle": "humificador",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "970-071V0WT",
+    "nombre": "doble escritorio blanco",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 107,
+    "precio": 70,
+    "detalle": "doble escritorio blanco",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "833-338V80WT",
+    "nombre": "aparador alto blanco vintage",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 82,
+    "precio": 48,
+    "detalle": "aparador alto blanco vintage",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "A70-019V01MK",
+    "nombre": "futbolín multijuegos",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 107,
+    "precio": 65,
+    "detalle": "futbolín multijuegos",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "370-288V90BU",
+    "nombre": "kar eléctrico niños azul",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 140,
+    "precio": 90,
+    "detalle": "kar eléctrico niños azul",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "3D0-032V00MX",
+    "nombre": "espuma rampa piezas",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 120,
+    "precio": 80,
+    "detalle": "espuma rampa piezas",
+    "peso": 0,
+    "medidas": "",
+    "img": "",
+    "imgs": []
+  },
+  {
+    "ref": "831-393v80rb",
+    "nombre": "Joyero espejo pie marrón",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 124,
+    "precio": 70,
+    "detalle": "Joyero espejo pie marrón",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/831-393v80rb.jpg",
+    "imgs": [
+      "fotos/831-393v80rb.jpg"
+    ]
+  },
+  {
+    "ref": "347-025V00MX",
+    "nombre": "Vigas equilibrio",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 34,
+    "precio": 20,
+    "detalle": "Vigas equilibrio",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/347-025V00MX.jpg",
+    "imgs": [
+      "fotos/347-025V00MX.jpg"
+    ]
+  },
+  {
+    "ref": "331-071V00ND",
+    "nombre": "Tabla equilibrio",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 44,
+    "precio": 25,
+    "detalle": "Tabla equilibrio",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/331-071V00ND.jpg",
+    "imgs": [
+      "fotos/331-071V00ND.jpg"
+    ]
+  },
+  {
+    "ref": "83D-014V00BG",
+    "nombre": "Espejo joyero",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 105,
+    "precio": 64,
+    "detalle": "Espejo joyero",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/83D-014V00BG.jpg",
+    "imgs": [
+      "fotos/83D-014V00BG.jpg"
+    ]
+  },
+  {
+    "ref": "84B-381BK",
+    "nombre": "Conjunto silla",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 82,
+    "precio": 50,
+    "detalle": "Conjunto silla",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/84B-381BK.jpg",
+    "imgs": [
+      "fotos/84B-381BK.jpg"
+    ]
+  },
+  {
+    "ref": "312-089V00PK",
+    "nombre": "Escritorio silla",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 85,
+    "precio": 48,
+    "detalle": "Escritorio silla",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/312-089V00PK.jpg",
+    "imgs": [
+      "fotos/312-089V00PK.jpg"
+    ]
+  },
+  {
+    "ref": "AA1-106V90BU",
+    "nombre": "Patinete niños azul",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 98,
+    "precio": 55,
+    "detalle": "Patinete niños azul",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/AA1-106V90BU.jpg",
+    "imgs": [
+      "fotos/AA1-106V90BU.jpg"
+    ]
+  },
+  {
+    "ref": "370-363V90GY",
+    "nombre": "Coche eléctrico",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 140,
+    "precio": 84,
+    "detalle": "Coche eléctrico",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/370-363V90GY.jpg",
+    "imgs": [
+      "fotos/370-363V90GY.jpg"
+    ]
+  },
+  {
+    "ref": "835-362",
+    "nombre": "Mesa redonda",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 68,
+    "precio": 35,
+    "detalle": "Mesa redonda",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/835-362.jpg",
+    "imgs": [
+      "fotos/835-362.jpg"
+    ]
+  },
+  {
+    "ref": "83B-387V01MX",
+    "nombre": "Mesas conjunto",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 59,
+    "precio": 25,
+    "detalle": "Mesas conjunto",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/83B-387V01MX.jpg",
+    "imgs": [
+      "fotos/83B-387V01MX.jpg"
+    ]
+  },
+  {
+    "ref": "370-103V90BK",
+    "nombre": "Moto negra y blanca",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 60,
+    "precio": 30,
+    "detalle": "Moto negra y blanca",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/370-103V90BK.jpg",
+    "imgs": [
+      "fotos/370-103V90BK.jpg"
+    ]
+  },
+  {
+    "ref": "D10-049v01",
+    "nombre": "Jaula pajaro",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 39,
+    "precio": 24,
+    "detalle": "Jaula pajaro",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D10-049v01.jpg",
+    "imgs": [
+      "fotos/D10-049v01.jpg"
+    ]
+  },
+  {
+    "ref": "400-020V00YL",
+    "nombre": "Bañera bebe león",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 38,
+    "precio": 18,
+    "detalle": "Bañera bebe león",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/400-020V00YL.jpg",
+    "imgs": [
+      "fotos/400-020V00YL.jpg"
+    ]
+  },
+  {
+    "ref": "844-372v90",
+    "nombre": "Hinchable navidad",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 22,
+    "precio": 44,
+    "detalle": "Hinchable navidad",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/844-372v90.jpg",
+    "imgs": [
+      "fotos/844-372v90.jpg"
+    ]
+  },
+  {
+    "ref": "831-714V00WT",
+    "nombre": "Mesita bohemia",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 59,
+    "precio": 25,
+    "detalle": "Mesita bohemia",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/831-714V00WT.jpg",
+    "imgs": [
+      "fotos/831-714V00WT.jpg"
+    ]
+  },
+  {
+    "ref": "838-471V00CW",
+    "nombre": "Banco baúl",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 70,
+    "precio": 37,
+    "detalle": "Banco baúl",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/838-471V00CW.jpg",
+    "imgs": [
+      "fotos/838-471V00CW.jpg"
+    ]
+  },
+  {
+    "ref": "83c-022v00yl",
+    "nombre": "Alfombra",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 27,
+    "precio": 15,
+    "detalle": "Alfombra",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/83c-022v00yl.jpg",
+    "imgs": [
+      "fotos/83c-022v00yl.jpg"
+    ]
+  },
+  {
+    "ref": "831-220V00GY",
+    "nombre": "Espejo joyero pie gris",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 73,
+    "precio": 48,
+    "detalle": "Espejo joyero pie gris",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/831-220V00GY.jpg",
+    "imgs": [
+      "fotos/831-220V00GY.jpg"
+    ]
+  },
+  {
+    "ref": "D06-119nd",
+    "nombre": "Barrera mascotas",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 72,
+    "precio": 42,
+    "detalle": "Barrera mascotas",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/D06-119nd.jpg",
+    "imgs": [
+      "fotos/D06-119nd.jpg"
+    ]
+  },
+  {
+    "ref": "850-283v90sr",
+    "nombre": "Toallero",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 62,
+    "precio": 82,
+    "detalle": "Toallero",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/850-283v90sr.jpg",
+    "imgs": [
+      "fotos/850-283v90sr.jpg"
+    ]
+  },
+  {
+    "ref": "820-496V00WT",
+    "nombre": "Cubreradiador",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 33,
+    "precio": 67,
+    "detalle": "Cubreradiador",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/820-496V00WT.jpg",
+    "imgs": [
+      "fotos/820-496V00WT.jpg"
+    ]
+  },
+  {
+    "ref": "830-824v80gb",
+    "nombre": "Espejo rectangular dorado",
+    "cat": "Muebles",
+    "estado": "B",
+    "tienda": 44,
+    "precio": 57,
+    "detalle": "Espejo rectangular dorado",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/830-824v80gb.jpg",
+    "imgs": [
+      "fotos/830-824v80gb.jpg"
+    ]
+  },
+  {
+    "ref": "-422V90WT",
+    "nombre": "Moto eléctrica niños",
+    "cat": "Juguetes",
+    "estado": "B",
+    "tienda": 62,
+    "precio": 35,
+    "detalle": "Moto eléctrica niños",
+    "peso": 0,
+    "medidas": "",
+    "img": "fotos/422V90WT.jpg",
+    "imgs": [
+      "fotos/422V90WT.jpg"
+    ]
   }
- ]
-}
+]
